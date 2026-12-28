@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="reading">
+  <a href="{{ '/' | relative_url }}" class="back">← 全部笔记</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+    {% for category in page.categories %}<span>{{ category | escape }}</span>{% endfor %}
+    {% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}
+  </div>
+  <div class="prose">{{ content }}</div>
+  <nav class="neighbors" aria-label="相邻笔记">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+  </nav>
+</article>
+{% if content contains '\(' or content contains '\[' or page.math %}
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{enableMenu:false}}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+{% endif %}

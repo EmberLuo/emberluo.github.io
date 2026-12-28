@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | default: site.title | escape }} · {{ site.author | escape }}</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 155 | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ember-theme')||'light'}catch(e){}</script>
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+  <script defer src="{{ '/assets/main.js' | relative_url }}"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="masthead wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author | escape }} 首页">
+      <svg width="27" height="27" aria-hidden="true" viewBox="0 0 27 27">
+        <path d="M0 0h7v7H0zM0 10h7v7H0zM0 20h7v7H0zM10 20h7v7h-7z" fill="var(--g0)"/>
+        <path d="M10 10h7v7h-7zM20 20h7v7h-7z" fill="var(--g1)"/>
+        <path d="M10 0h7v7h-7zM20 10h7v7h-7z" fill="var(--g4)"/>
+        <path d="M20 0h7v7h-7z" fill="var(--g6)"/>
+      </svg>
+      {{ site.author | escape }}
+    </a>
+    <nav aria-label="主导航">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>笔记</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
+      <button type="button" data-theme-switch aria-label="切换深色模式" aria-pressed="false" title="切换明暗" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">{{ content }}</main>
+  <footer class="colophon wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span>
+    <div>
+      <a href="https://github.com/{{ site.author }}" rel="me">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/feed.xml' | relative_url }}">订阅 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

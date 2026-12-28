@@ -1,0 +1,27 @@
+title: "AI 学习笔记"
+author: "EmberLuo"
+description: "记录学习 AI 时遇到的问题、推导和实验。"
+url: "https://emberluo.github.io"
+baseurl: ""
+lang: "zh-CN"
+timezone: Asia/Shanghai
+permalink: /notes/:year/:month/:day/:title/
+future: false
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: note
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

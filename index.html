@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<section class="cover{% if site.posts.size == 0 %} cover-empty{% endif %}" aria-labelledby="title">
+  <div class="intro">
+    <h1 id="title">{{ site.title | escape }}</h1>
+    <p>{{ site.description | escape }}</p>
+  </div>
+  <img class="surface" src="{{ '/assets/surface.svg' | relative_url }}" width="480" height="300" alt="">
+</section>
+<section class="index" aria-label="笔记索引">
+  <div class="index-line">
+    <h2>全部笔记{% if site.posts.size > 0 %} <span>{{ site.posts.size }}</span>{% endif %}</h2>
+    {% if site.posts.size > 0 %}
+    <label class="query" hidden>
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
+      <input type="search" autocomplete="off" aria-label="搜索标题、分类或标签" placeholder="搜索笔记">
+      <kbd>/</kbd>
+    </label>
+    {% else %}
+    <span class="tones" aria-hidden="true">{% for i in (0..8) %}<i style="background:var(--g{{ i }})"></i>{% endfor %}</span>
+    {% endif %}
+  </div>
+  {% for note in site.posts %}
+    <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }}">
+      <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>
+      <h3>{{ note.title | escape }}</h3>
+      <span class="topic">{{ note.categories | first | default: note.tags.first | escape }}</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  {% else %}
+    <p class="blank">第一篇笔记整理中。</p>
+  {% endfor %}
+  <p class="blank" id="no-results" aria-live="polite" hidden>没有找到匹配的笔记。</p>
+</section>
