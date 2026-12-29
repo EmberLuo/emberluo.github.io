@@ -18,15 +18,15 @@ layout: default
   {% include tags.html %}
   <section class="materials" aria-label="MIT 原课资料">
     <div><strong>原讲义</strong><div class="chapters">
-      {% for ch in source.chapters %}<a href="{{ ch.url }}">{{ ch.label }} ↗</a>{% endfor %}
-      {% if source.extra %}<a href="{{ source.extra.url }}">{{ source.extra.label }} ↗</a>{% endif %}
+      {% for ch in source.chapters %}<a href="{{ ch.url }}">{{ ch.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
+      {% if source.extra %}<a href="{{ source.extra.url }}">{{ source.extra.label }}&nbsp;{% include arrow.html %}</a>{% endif %}
     </div></div>
     <div><strong>视频</strong><div class="chapters">
-      {% for clip in source.videos %}<a href="{{ clip.url }}">{{ forloop.index }}. {{ clip.label }} ↗</a>{% endfor %}
+      {% for clip in source.videos %}<a href="{{ clip.url }}">{{ forloop.index }}. {{ clip.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
     </div></div>
     <details class="book" hidden>
       <summary>在本页对照原讲义 · 合订本第 {{ source.start }} 页起</summary>
-      <a href="{{ course.book }}#page={{ source.start }}" target="_blank" rel="noopener">在新标签页阅读 ↗</a>
+      <a href="{{ course.book }}#page={{ source.start }}" target="_blank" rel="noopener">在新标签页阅读&nbsp;{% include arrow.html %}</a>
     </details>
   </section>
   <div class="prose">{{ content }}</div>

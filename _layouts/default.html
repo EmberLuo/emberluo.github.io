@@ -10,7 +10,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ember-theme')||'light'}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/Saira-var.woff2' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v=4">
   <script defer src="{{ '/assets/main.js' | relative_url }}?v=3"></script>
   {% if page.layout == 'lecture' or page.layout == 'note' or page.url == '/concepts/' %}
   <script defer src="{{ '/assets/network.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
@@ -52,8 +52,8 @@
     <span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span>
     {% include tones.html %}
     <div>
-      <a href="https://github.com/{{ site.author }}" rel="me">GitHub <span aria-hidden="true">↗</span></a>
-      <a href="{{ '/feed.xml' | relative_url }}">订阅 <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/{{ site.author }}" rel="me">GitHub&nbsp;{% include arrow.html %}</a>
+      <a href="{{ '/feed.xml' | relative_url }}">订阅&nbsp;{% include arrow.html %}</a>
     </div>
   </footer>
 </body>

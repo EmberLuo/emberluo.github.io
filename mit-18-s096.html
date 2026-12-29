@@ -14,9 +14,9 @@ description: "MIT 18.S096 IAP 2023 矩阵微积分。八讲中文复盘、原版
     <p lang="en">Matrix Calculus for Machine Learning and Beyond</p>
   </header>
   <div class="booklinks">
-    <a href="{{ site.data.mit.book }}">完整讲义 PDF · 102 页 ↗</a>
-    <a href="{{ site.data.mit.url }}pages/lecture-notes-and-readings/">MIT 阅读清单 ↗</a>
-    <a href="{{ site.data.mit.url }}video_galleries/lecture-videos/">全部视频 ↗</a>
+    <a href="{{ site.data.mit.book }}">完整讲义 PDF · 102 页&nbsp;{% include arrow.html %}</a>
+    <a href="{{ site.data.mit.url }}pages/lecture-notes-and-readings/">MIT 阅读清单&nbsp;{% include arrow.html %}</a>
+    <a href="{{ site.data.mit.url }}video_galleries/lecture-videos/">全部视频&nbsp;{% include arrow.html %}</a>
   </div>
   <div class="index-line">
     <h2>课后复盘 <span>{{ lectures.size }} 讲</span></h2>
@@ -33,7 +33,7 @@ description: "MIT 18.S096 IAP 2023 矩阵微积分。八讲中文复盘、原版
         <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }} <span aria-hidden="true">→</span></a></h3>
         <p>{{ item.description | escape }}</p>
         <div class="chapters">
-          {% for ch in source.chapters %}<a href="{{ ch.url }}" aria-label="打开{{ ch.label }}讲义 PDF">{{ ch.label }} ↗</a>{% endfor %}
+          {% for ch in source.chapters %}<a href="{{ ch.url }}" aria-label="打开{{ ch.label }}讲义 PDF">{{ ch.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
         </div>
       </div>
       <label class="check" hidden><input type="checkbox" data-review="{{ item.number }}" aria-label="第 {{ item.lecture }} 讲已复盘"><span>已复盘</span></label>

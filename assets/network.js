@@ -171,7 +171,9 @@ layout: null
       const label = node('div')
       label.append(node('strong', section ? section.textContent.trim() : note.title))
       if (section) label.append(node('small', note.title))
-      a.append(node('span', note.label, 'lecture-id'), label, node('span', '↗', 'arrow'))
+      const arrow = node('span', '', 'arrow')
+      arrow.innerHTML = `{% include arrow.html %}`
+      a.append(node('span', note.label, 'lecture-id'), label, arrow)
       rows.append(a)
     }
   }

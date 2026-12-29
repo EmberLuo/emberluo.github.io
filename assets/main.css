@@ -31,6 +31,7 @@ a { color:inherit;text-decoration:none;text-underline-offset:.28em }
 button,input { font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0 }
 button,summary { cursor:pointer }
 svg,img { display:block }
+.link-arrow { display:inline-block;vertical-align:-.12em;flex:none }
 .skip { position:fixed;top:-8rem;left:1rem;padding:.6rem 1rem;background:var(--g0);color:var(--g8);z-index:10 }
 .skip:focus { top:1rem }
 .bar,.brand,.tabs,.colophon,.colophon div,.index-line,.query,.lookup,.tones,.meta,.neighbors,.tags,.plate { display:flex;align-items:center }
