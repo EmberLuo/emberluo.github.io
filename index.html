@@ -1,10 +1,14 @@
 ---
 layout: default
 ---
+{% assign lessons = site.posts | where: 'series', 'mit-18-s096' | sort: 'lecture' %}
+{% assign standalone = site.posts | where_exp: 'post', "post.series != 'mit-18-s096'" %}
+{% assign listed = standalone | concat: lessons %}
 <section class="cover{% if site.posts.size == 0 %} cover-empty{% endif %}" aria-labelledby="title">
   <div class="intro">
     <h1 id="title">{{ site.title | escape }}</h1>
     <p>{{ site.description | escape }}</p>
+    {% if lessons.size > 0 %}<a class="course-link" href="{{ '/mit-18-s096/' | relative_url }}">MIT 18.S096 · 矩阵微积分讲义与复盘 →</a>{% endif %}
   </div>
   <img class="surface" src="{{ '/assets/surface.svg' | relative_url }}" width="480" height="300" alt="">
 </section>
@@ -21,11 +25,11 @@ layout: default
     <span class="tones" aria-hidden="true">{% for i in (0..8) %}<i style="background:var(--g{{ i }})"></i>{% endfor %}</span>
     {% endif %}
   </div>
-  {% for note in site.posts %}
-    <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }}">
-      <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>
+  {% for note in listed %}
+    <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }} {{ note.date | date: '%Y.%m.%d' }}{% if note.series == 'mit-18-s096' %} MIT 18.S096 18s096 {{ note.description | escape }}{% endif %}">
+      {% if note.series == 'mit-18-s096' %}<span class="lecture-id">第 {{ note.number }} 讲</span>{% else %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
       <h3>{{ note.title | escape }}</h3>
-      <span class="topic">{{ note.categories | first | default: note.tags.first | escape }}</span>
+      <span class="topic">{% if note.topic %}{{ note.topic | escape }}{% else %}{{ note.categories | first | default: note.tags.first | escape }}{% endif %}</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
   {% else %}

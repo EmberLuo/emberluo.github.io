@@ -1,0 +1,47 @@
+---
+layout: default
+title: "MIT 18.S096 · 矩阵微积分"
+permalink: /mit-18-s096/
+series: mit-18-s096
+description: "MIT 18.S096 IAP 2023 矩阵微积分。八讲中文复盘、原版讲义、视频与自测题。"
+---
+{% assign lectures = site.posts | where: "series", page.series | sort: "lecture" %}
+<div class="course">
+  <a class="back" href="{{ '/' | relative_url }}">← 全部笔记</a>
+  <header class="course-head">
+    <p class="eyebrow">MIT 18.S096 &nbsp; / &nbsp; IAP 2023</p>
+    <h1>矩阵微积分</h1>
+    <p lang="en">Matrix Calculus for Machine Learning and Beyond</p>
+  </header>
+  <div class="booklinks">
+    <a href="{{ site.data.mit.book }}">完整讲义 PDF · 102 页 ↗</a>
+    <a href="{{ site.data.mit.url }}pages/lecture-notes-and-readings/">MIT 阅读清单 ↗</a>
+    <a href="{{ site.data.mit.url }}video_galleries/lecture-videos/">全部视频 ↗</a>
+  </div>
+  <div class="index-line">
+    <h2>课后复盘 <span>{{ lectures.size }} 讲</span></h2>
+    <span class="status" data-count hidden></span>
+  </div>
+  <ol class="syllabus">
+    {% for item in lectures %}
+    {% assign n = item.lecture | minus: 1 %}
+    {% assign source = site.data.mit.lessons[n] %}
+    <li>
+      <div class="ordinal">{{ item.number }}</div>
+      <div class="entry">
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }} <span aria-hidden="true">→</span></a></h3>
+        <p>{{ item.description | escape }}</p>
+        <div class="chapters">
+          {% for ch in source.chapters %}<a href="{{ ch.url }}" aria-label="打开{{ ch.label }}讲义 PDF">{{ ch.label }} ↗</a>{% endfor %}
+        </div>
+      </div>
+      <label class="check" hidden><input type="checkbox" data-review="{{ item.number }}" aria-label="第 {{ item.lecture }} 讲已复盘"><span>已复盘</span></label>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="local-hint" data-local hidden>勾选记录只保存在本浏览器。</p>
+  <div class="credits">
+    <p>授课教师为 Alan Edelman 和 Steven G. Johnson。原讲义由 Paige Bright、Alan Edelman 和 Steven G. Johnson 编写。</p>
+    <p>本站按 <a href="{{ site.data.mit.url }}">MIT OpenCourseWare</a> 的授课顺序整理中文复盘，配有补充例题和自测。讲义与视频链接指向 MIT 原站。原课材料除另有标注外采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可。</p>
+  </div>
+</div>

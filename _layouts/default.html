@@ -11,6 +11,10 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ember-theme')||'light'}catch(e){}</script>
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <script defer src="{{ '/assets/main.js' | relative_url }}"></script>
+  {% if page.series == 'mit-18-s096' %}
+  <link rel="stylesheet" href="{{ '/assets/mit.css' | relative_url }}">
+  <script defer src="{{ '/assets/mit.js' | relative_url }}"></script>
+  {% endif %}
 </head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
