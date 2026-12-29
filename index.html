@@ -41,7 +41,7 @@ layout: default
     <header>
       <h3>{{ group.name | escape }}</h3><span>{{ group.size }} 篇</span>
       {% assign mit = group.items | where: 'series', 'mit-18-s096' %}
-      {% if mit.size > 0 %}<a class="syllabus-link" href="{{ '/mit-18-s096/' | relative_url }}">讲义与复盘进度 {% include arrow.html %}</a>{% endif %}
+      {% if mit.size > 0 %}<a class="syllabus-link" href="{{ '/mit-18-s096/' | relative_url }}">讲义与自测 {% include arrow.html %}</a>{% endif %}
     </header>
   {% for note in group.items %}
     <article class="listing">

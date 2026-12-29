@@ -1,0 +1,12 @@
+<details class="quiz" data-lecture="{{ include.number }}" data-url="{{ include.url | relative_url }}" hidden>
+  <summary>随堂自测</summary>
+  <form autocomplete="off">
+    <label><span class="prompt"></span>
+      <input required maxlength="24" placeholder="填一个整数" spellcheck="false" autocapitalize="off">
+    </label>
+    <button type="submit">核对答案</button>
+    <button type="button" class="another">换一题</button>
+    <div role="status"></div>
+    <a hidden>回看推导</a>
+  </form>
+</details>

@@ -7,24 +7,18 @@
 .booklinks,.chapters { display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline }
 .booklinks { margin-bottom:52px;font-size:15px }
 .course a:hover,.lesson :is(.materials,.trail,.review-bar) a:hover,.book summary:hover { text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em }
-.course .status,.local-hint,.credits,.review-bar,.trail,.materials,.check { color:var(--g3);font-size:14px }
+.credits,.review-bar,.trail,.materials { color:var(--g3);font-size:14px }
 .syllabus { padding:0;margin:0;list-style:none }
-.syllabus li { display:grid;grid-template-columns:44px minmax(0,1fr) max-content;gap:16px;align-items:start;border-bottom:1px solid var(--g7);padding:26px 0 }
+.syllabus li { display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;border-bottom:1px solid var(--g7);padding:26px 0 }
 .syllabus h3 { font-size:20px;font-weight:600;line-height:1.45 }
 .syllabus h3 span { font-weight:400;white-space:nowrap }
 .syllabus p { max-width:38em;font-size:15px;color:var(--g2);margin:8px 0 12px;line-height:1.8 }
 .ordinal { margin-top:6px;color:var(--g3) }
 .chapters { font-size:14px;gap:4px 18px }
 .chapters a { color:var(--g2) }
-.local-hint { font-size:13px;margin-top:13px;text-align:right }
 .credits { margin-top:46px }
 .credits p { margin:10px 0 }
 .credits a { text-decoration:underline }
-.check { display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;white-space:nowrap }
-.check input { appearance:none;display:grid;place-items:center;cursor:pointer;background:var(--g8);border:1px solid var(--g4);width:16px;height:16px;border-radius:0;margin:0 }
-.check input:checked { background:var(--g0);border-color:var(--g0) }
-.check input:checked::after { content:'';border:solid var(--g8);border-width:0 2px 2px 0;width:4px;height:8px;transform:translateY(-1px) rotate(45deg) }
-.check:hover,.check input:checked+span { color:var(--g0) }
 .trail,.review-bar { display:flex;justify-content:space-between;gap:14px;align-items:center }
 .lesson h1 { font-size:clamp(28px,3.5vw,39px);margin:25px 0 12px;text-wrap:balance }
 .materials { margin-top:24px;padding-left:16px;border-left:3px solid var(--g0) }
@@ -61,8 +55,6 @@ summary { cursor:pointer }
   .syllabus li { grid-template-columns:26px 1fr;gap:5px 6px;padding:22px 0 }
   .syllabus h3 { font-size:18px }
   .syllabus p { font-size:14px }
-  .syllabus label { grid-column:2;justify-self:start }
-  .local-hint { text-align:left }
   .materials>div { grid-template-columns:3.5em 1fr;gap:6px }
   .chapters { gap:4px 12px }
   .demo { font-size:14px }
@@ -71,7 +63,7 @@ summary { cursor:pointer }
   .trail,.trail span { font-size:13px }
 }
 @media print {
-  .check,.local-hint,.book,.neighbors,.review-bar,.demo,.masthead button { display:none!important }
+  .quiz,.book,.neighbors,.review-bar,.demo,.masthead button { display:none!important }
   .wrap { width:100% }
   .lesson .prose { font-size:11pt }
   .prose h2,.prose h3 { break-after:avoid }
@@ -86,7 +78,21 @@ summary { cursor:pointer }
 @media(max-width:360px) {
   .lesson .prose mjx-container[display] { font-size:91%!important }
 }
-.progress { display:grid;justify-items:end;gap:4px;font-family:var(--ui) }
-.ticks { display:flex;gap:3px }
-.ticks i { width:10px;height:4px;background:var(--g6) }
-.ticks .done { background:var(--g0) }
+.quiz { margin-top:16px;font-size:15px }
+.lesson .quiz { margin-top:32px;border-block:1px solid var(--g6);padding:12px 0 }
+.quiz summary { width:fit-content;font-weight:600;list-style:none;line-height:2.4 }
+.quiz summary::-webkit-details-marker { display:none }
+.quiz summary::before { content:'+';display:inline-block;width:1.5em;font:600 16px var(--ui) }
+.quiz[open] summary::before { content:'−' }
+.quiz form { background:var(--g7);padding:18px;line-height:1.85 }
+.quiz .prompt { display:block;margin-bottom:12px }
+.quiz input,.quiz button { height:42px;padding:0 12px;vertical-align:middle;margin:4px 0;border-radius:2px }
+.quiz input { background:var(--g8);width:8em;max-width:100%;font-size:16px }
+.quiz button[type=submit] { background:var(--g0);color:var(--g8) }
+.quiz button:hover,.quiz a { text-decoration:underline }
+.quiz [role=status]:not(:empty) { margin:12px 0 4px }
+.quiz a { font-size:14px }
+@media(max-width:500px) {
+  .quiz form { padding:12px }
+  .quiz input { display:block;width:100%;margin-bottom:8px }
+}

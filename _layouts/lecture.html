@@ -30,12 +30,11 @@ layout: default
     </details>
   </section>
   <div class="prose">{{ content }}</div>
+  {% include quiz.html number=page.lecture url=page.url %}
   {% include backlinks.html %}
   <div class="review-bar">
     <a href="{{ '/mit-18-s096/' | relative_url }}">八讲目录与参考资料</a>
-    <label class="check" hidden><input type="checkbox" data-review="{{ page.number }}"><span>已复盘</span></label>
   </div>
-  <p class="local-hint" data-local hidden>勾选记录只保存在本浏览器。</p>
   <nav class="neighbors" aria-label="课程顺序">
     {% if n > 0 %}<a rel="prev" href="{{ lectures[last].url | relative_url }}">← 上一讲 · {{ lectures[last].topic }}</a>{% endif %}
     {% if after < lectures.size %}<a rel="next" href="{{ lectures[after].url | relative_url }}">下一讲 · {{ lectures[after].topic }} →</a>{% endif %}

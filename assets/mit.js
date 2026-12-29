@@ -1,43 +1,4 @@
 (() => {
-  const marks = Array.from(document.querySelectorAll('[data-review]'))
-  const count = document.querySelector('[data-count]')
-  const ticks = document.querySelector('.ticks')
-  const hint = document.querySelector('[data-local]')
-  const key = box => 'ember:18s096:2023:' + box.dataset.review
-  function refresh() {
-    try {
-      marks.forEach(box => {
-        box.checked = localStorage.getItem(key(box)) === '1'
-        box.parentElement.hidden = false
-      })
-      if (count) {
-        count.textContent = '已复盘 ' + marks.filter(box => box.checked).length + ' / ' + marks.length
-        count.hidden = ticks.hidden = false
-        marks.forEach((box, i) => ticks.children[i].classList.toggle('done', box.checked))
-      }
-      if (hint) hint.hidden = false
-    } catch {
-      hideControls()
-    }
-  }
-  function hideControls() {
-    marks.forEach(box => { box.parentElement.hidden = true })
-    if (count) count.hidden = ticks.hidden = true
-    if (hint) hint.hidden = true
-  }
-  marks.forEach(box => box.addEventListener('change', () => {
-    try {
-      if (box.checked) localStorage.setItem(key(box), '1')
-      else localStorage.removeItem(key(box))
-      refresh()
-    } catch {
-      hideControls()
-    }
-  }))
-  refresh()
-  window.addEventListener('storage', refresh)
-  window.addEventListener('pageshow', refresh)
-
   const book = document.querySelector('.book')
   if (book && navigator.pdfViewerEnabled && window.matchMedia('(min-width: 720px)').matches) {
     book.hidden = false
