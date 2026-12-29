@@ -278,7 +278,11 @@ layout: null
     }
     let selected
     function track() {
-      const i = headings.filter(h => h.getBoundingClientRect().top <= 100).length - 1
+      if (!headings.length) return
+      // Match the browser's anchor position, including the space above each heading.
+      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+      const margin = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0
+      const i = headings.filter(h => h.getBoundingClientRect().top <= top + margin + 1).length - 1
       if (selected === i) return
       toc[selected]?.removeAttribute('aria-current')
       toc[i]?.setAttribute('aria-current', 'location')
@@ -342,6 +346,8 @@ layout: null
     const center = node('strong', name)
     diagram.replaceChildren(svg, center)
     extra.replaceChildren()
+    // With non-scaling strokes, dash lengths are measured in screen pixels.
+    const width = diagram.clientWidth, height = diagram.clientHeight
     for (let i = 0; i < names.length; i++) {
       const a = link(fragment(names[i]), names[i])
       if (i >= max) { extra.append(a); continue }
@@ -352,6 +358,14 @@ layout: null
       const line = document.createElementNS(svg.namespaceURI, 'path')
       const bend = before ? 33.5 : 66.5
       line.setAttribute('d', 'M50 50 H' + bend + ' V' + y + ' H' + x)
+      const length = (width * Math.abs(x - 50) + height * Math.abs(y - 50)) / 100
+      line.style.setProperty('--length', Math.ceil(length) + 'px')
+      // Draw opposite branches together, then bring in the terms at their ends.
+      const delay = (before ? i : i - left) * 45 + 'ms'
+      line.style.setProperty('--delay', delay)
+      a.style.setProperty('--delay', delay)
+      const trace = () => line.classList.toggle('traced', a.matches(':hover,:focus-visible'))
+      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) a.addEventListener(event, trace)
       svg.append(line)
       a.style.left = x + '%'
       a.style.top = y + '%'

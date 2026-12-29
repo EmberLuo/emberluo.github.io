@@ -34,7 +34,7 @@ svg,img { display:block }
 .link-arrow { display:inline-block;vertical-align:-.12em;flex:none }
 .skip { position:fixed;top:-8rem;left:1rem;padding:.6rem 1rem;background:var(--g0);color:var(--g8);z-index:10 }
 .skip:focus { top:1rem }
-.bar,.brand,.tabs,.colophon,.colophon div,.index-line,.query,.lookup,.meta,.neighbors,.tags,.plate { display:flex;align-items:center }
+.bar,.brand,.tabs,.colophon,.index-line,.query,.lookup,.meta,.neighbors,.tags,.plate { display:flex;align-items:center }
 .index-line,.colophon,.neighbors { justify-content:space-between }
 .bar,.plate,.intro h1,.course-link,.index-line h2 span,.lecture-id,time,.tags,.colophon { font-family:var(--ui);font-stretch:112%;font-variant-numeric:tabular-nums }
 .masthead { border-bottom:1px solid var(--g7) }
@@ -59,7 +59,6 @@ svg,img { display:block }
 [data-theme-switch] svg { transition:transform .36s var(--decel) }
 [data-theme-switch][aria-pressed="true"] svg { transform:rotate(180deg) }
 .colophon { padding:26px 0 34px;border-top:1px solid var(--g6);font-size:13px;color:var(--g3) }
-.colophon div { gap:26px }
 .colophon a:hover,.back:hover,.neighbors a:hover { text-decoration:underline;text-decoration-thickness:1px;color:var(--g0) }
 
 /* Course cover */
@@ -110,7 +109,9 @@ img.surface { filter:invert(1) }
 .blank { padding:34px 0;color:var(--g3);font-size:15px }
 .query,.lookup { gap:10px;color:var(--g3);cursor:text }
 :is(.query,.lookup) input { font-size:14px;width:10em;outline:none;min-width:0;color:var(--g1);appearance:none }
-.query:focus-within { outline:1px solid var(--g5);outline-offset:6px }
+.query { position:relative;min-height:44px }
+.query::after { content:'';position:absolute;inset:auto 0 0;height:2px;transform-origin:left;transform:scaleX(0);background:var(--g0);transition:transform .24s var(--decel) }
+.query:focus-within::after { transform:scaleX(1) }
 input::placeholder { color:var(--g3) }
 input::-webkit-search-cancel-button { filter:grayscale(1) }
 kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;font:600 13px/1.1 var(--ui) }
@@ -194,21 +195,27 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
 .atlas-title { display:flex;align-items:baseline;gap:20px;margin:0 0 38px }
 .atlas-title h1 { font-size:clamp(36px,4.8vw,54px);line-height:1.28;letter-spacing:-.04em }
 .catalog { display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(50px,7vw,90px);align-items:start;scroll-margin-top:24px }
-.picker { position:sticky;top:calc(var(--header-height,0px) + 16px) }
-.picker summary { list-style:none;display:flex;align-items:center;gap:12px }
+.catalog .picker { position:sticky;top:calc(var(--header-height,0px) + 16px) }
+.picker summary { list-style:none;display:flex;align-items:center;gap:12px;min-height:44px }
 .picker summary::-webkit-details-marker { display:none }
-.picker summary span { color:var(--g3);font:14px var(--ui) }
-.picker summary::after { content:'+';font:20px var(--ui);margin-left:auto }
-.picker[open] summary::after { content:'−' }
+.picker [data-total] { color:var(--g3);font:14px var(--ui) }
+.picker summary::after {
+  content:'';margin-left:auto;flex:none;width:12px;height:12px;
+  background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+  transition:background-size .18s var(--snap),transform .24s var(--snap)
+}
+.picker[open] summary::after { background-size:100% 2px,2px 0;transform:rotate(180deg) }
 .lookup { padding:12px 6px;border-bottom:1px solid var(--g6) }
 .lookup input { flex:1 }
 .lookup:focus-within { border-color:var(--g0) }
-#terms { overflow:auto;max-height:clamp(260px,64vh,720px);position:relative;scrollbar-width:thin;scrollbar-color:var(--g5) var(--g8);margin-top:7px }
-#terms a { padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:var(--g2) }
-#terms a:focus-visible { outline-offset:-2px }
-#terms a:hover { color:var(--g0);background:var(--g7) }
-#terms a[aria-current] { color:var(--g8);background:var(--g0);font-weight:600 }
-#terms a span { font:13px var(--ui) }
+#terms { max-height:clamp(260px,64vh,720px);position:relative;margin-top:7px }
+.options { overflow:auto;scrollbar-width:thin;scrollbar-color:var(--g5) var(--g8) }
+.options :is(a,button) { width:100%;min-height:44px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;text-align:left;color:var(--g2);overflow-wrap:anywhere }
+.options :is(a,button):focus-visible { outline-offset:-4px;outline-color:currentColor }
+.options :is(a,button):is(:hover,:focus-visible) { color:var(--g0);background:var(--g7) }
+.options :is(a[aria-current],button[aria-pressed="true"]) { color:var(--g8);background:var(--g0);font-weight:600 }
+.options span { font:13px var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap }
 .picker > p { color:var(--g3);font-size:14px;padding:12px 0 }
 .focus { outline:none }
 .definition h2 { font-size:32px;line-height:1.2;letter-spacing:-.03em }
@@ -219,12 +226,13 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
 .connections { margin-top:24px }
 .diagram { position:relative;isolation:isolate;background-image:radial-gradient(circle,var(--g6) .8px,transparent 1px);background-position:center;background-size:16px 16px;height:226px;border:1px solid var(--g7) }
 .diagram svg { width:100%;height:100%;position:absolute;inset:0;z-index:-1 }
-.diagram path { fill:none;stroke:var(--g3);stroke-width:1px;vector-effect:non-scaling-stroke }
+.diagram path { fill:none;stroke:var(--g3);stroke-width:1px;vector-effect:non-scaling-stroke;transition:stroke-width .16s var(--snap),stroke .16s var(--snap) }
+.diagram path.traced { stroke:var(--g0);stroke-width:2px }
 .diagram :is(strong,a) { position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:31%;text-align:center;line-height:1.35;font-size:15px;padding:8px 14px;word-break:normal;text-wrap:balance }
 .diagram strong { top:50%;left:50%;background:var(--g0);color:var(--g8);padding:12px 18px;font-size:16px }
 .diagram a { display:flex;align-items:center;gap:9px;background:var(--g8);border:1px solid var(--g5) }
 .diagram a::before { content:'';flex:none;width:6px;height:6px;background:var(--g0) }
-.diagram a:hover { border-color:var(--g0);background:var(--g7) }
+.diagram a:is(:hover,:focus-visible) { border-color:var(--g0);background:var(--g7) }
 .extra:not(:empty) { margin-top:12px }
 .extra a { text-decoration:underline }
 .fallback section { margin-block:38px }
@@ -268,7 +276,7 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .atlas { margin:34px 0 55px }
   .atlas-title { margin-bottom:24px }
   .catalog { display:block }
-  .picker { position:static;margin-bottom:26px }
+  .catalog .picker { position:static;margin-bottom:26px }
   #terms { max-height:40vh }
   .lookup input { font-size:16px }
   .definition h2 { font-size:27px }
@@ -276,7 +284,6 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .diagram a::before { display:none }
   .diagram :is(a,strong) { font-size:14px;padding:9px 7px }
   .colophon { font-size:12px;padding:20px 0 26px }
-  .colophon div { gap:16px }
 }
 @media(max-width:650px) {
   .wrap { width:calc(100% - 40px) }
@@ -321,8 +328,6 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .diagram :is(a,strong) { font-size:13px;padding:10px 5px;max-width:29% }
   .diagram strong { font-size:14px;max-width:31% }
 }
-@media(max-width:420px) {
-}
 @media(max-width:360px) {
   .wrap { width:calc(100% - 30px) }
   .brand { font-size:17px;gap:7px }
@@ -348,7 +353,7 @@ html:has(.toc-sheet[open]) { overflow:hidden }
   body { padding-bottom:calc(80px + env(safe-area-inset-bottom)) }
   .tabs { position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));height:auto;background:var(--g8);border:1px solid var(--g5);border-radius:40px;padding:4px;font-size:14px }
   .tabs a,.open-toc { display:grid;place-items:center;width:min(22vw,84px);height:44px;border-radius:32px }
-  .tabs a[aria-current] { background:var(--g0);color:var(--g8) }
+  .tabs a[aria-current] { background:var(--g0);color:var(--g8);transition:none }
   .tabs i { display:none }
   .motion { left:0;bottom:0 }
   .lecture-id b { font-size:18px }
@@ -360,13 +365,20 @@ html:has(.toc-sheet[open]) { overflow:hidden }
 /* Course index */
 #courses { scroll-margin-top:20px }
 .tools,.course-group header { display:flex;align-items:center;gap:18px }
-.choose { position:relative;border-right:1px solid var(--g6);padding-right:16px }
-.choose select { appearance:none;background:var(--g8);color:var(--g1);font:500 15px var(--ui);border:0;border-radius:0;max-width:22vw;padding:7px 24px 7px 0;cursor:pointer;text-overflow:ellipsis }
-.choose::after { content:'';position:absolute;right:20px;top:38%;border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg);pointer-events:none }
+.choose { position:relative;width:clamp(254px,24vw,308px) }
+.choose summary { padding:0 16px 0 0;border:0;border-right:1px solid var(--g6);font-family:var(--ui) }
+.choose [data-selection] { white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.choose .options {
+  position:absolute;right:0;top:calc(100% + 13px);z-index:3;width:100%;max-height:360px;
+  background:var(--g8);border:1px solid var(--g6);border-top:2px solid var(--g1);
+  padding:6px;overscroll-behavior:contain;transform-origin:top
+}
+.choose.above .options { top:auto;bottom:calc(100% + 6px);border-top:1px solid var(--g6);border-bottom:2px solid var(--g1);transform-origin:bottom }
+.choose button { font-family:var(--ui) }
 .course-group header { flex-wrap:wrap;padding:16px 0;gap:6px 12px;border-bottom:1px solid var(--g6);font:550 14px var(--ui);color:var(--g3) }
 .course-group h3 { display:flex;align-items:center;gap:12px;color:var(--g0);font-size:17px;font-stretch:112% }
 .course-group h3::before { content:'';height:1em;width:5px;flex:none;background:currentColor }
-.course-group+.course-group { margin-top:30px;border-top:2px solid var(--g1) }
+.course-group:not([hidden]) ~ .course-group { margin-top:30px;border-top:2px solid var(--g1) }
 .syllabus-link { margin-left:auto;color:var(--g1) }
 .syllabus-link:hover { text-decoration:underline }
 .prose mark { color:var(--g0);background:var(--g6) }
@@ -376,10 +388,15 @@ html:has(.toc-sheet[open]) { overflow:hidden }
 .task-list-item input { margin:0 8px 0 -1.25em;filter:grayscale(1) }
 @media(max-width:760px) {
   #courses .index-line { flex-wrap:wrap;gap:10px }
-  .tools { width:100%;justify-content:space-between;gap:8px }
-  .choose select { font-size:16px;max-width:42vw }
+  .tools { position:relative;width:100%;justify-content:space-between;gap:16px }
+  .choose { position:static;flex:1;min-width:0 }
+  .choose .options { top:calc(100% + 10px);left:0;right:auto;width:min(100%,360px) }
+  .query input { font-size:16px }
   .course-group h3 { font-size:15px;gap:8px }
   .course-group header { font-size:13px }
+}
+@media(min-width:651px) and (max-width:760px) {
+  .choose .options { top:calc(100% + 13px) }
 }
 
 /* Sticky top keeps fixed mobile tabs anchored to the viewport. */
@@ -391,4 +408,60 @@ html:has(.toc-sheet[open]) { overflow:hidden }
 }
 @media screen and (max-width:760px) {
   html { --header-height:69px }
+}
+
+/* Keep movement local to the control or the content that just changed. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes rise {
+    from { opacity:.25;transform:translateY(9px) }
+  }
+  @keyframes extend {
+    from { transform:scaleX(0) }
+  }
+  @keyframes open-picker {
+    from { opacity:.25;transform:scaleY(.94) }
+  }
+  @keyframes draw-link {
+    from { stroke-dasharray:var(--length);stroke-dashoffset:var(--length) }
+    to { stroke-dasharray:var(--length);stroke-dashoffset:0 }
+  }
+  @keyframes show-term {
+    from { opacity:0;transform:translate(-50%,-50%) scale(.95) }
+  }
+  @keyframes sheet-up {
+    from { transform:translateY(100%) }
+  }
+  @keyframes dim {
+    from { opacity:0 }
+  }
+  .intro > *, .atlas-title, .course-head { animation:rise .36s var(--decel) backwards }
+  .intro h1 { animation-delay:45ms }
+  .intro p { animation-delay:90ms }
+  .intro .course-link { animation-delay:135ms }
+  .peak::before { transform-origin:right }
+  .slope::before { transform-origin:left }
+  .pin::before { animation:extend .36s var(--decel) .1s backwards }
+  .pin::after { transition:transform .2s var(--snap) }
+  .pin:is(:hover,:focus-visible)::after { transform:translateY(-50%) rotate(45deg) scale(1.3) }
+  .course-link:active,[data-theme-switch]:active { transform:scale(.97) }
+
+  .choose[open] .options { animation:open-picker .24s cubic-bezier(.16,1,.3,1) }
+  .catalog .picker[open] :is(.lookup,.options), .quiz[open] form { animation:rise .26s var(--decel) }
+  .options :is(a,button) { transition:padding .18s var(--decel) }
+  .options :is(a,button):is(:hover,:focus-visible) { padding-inline:19px 9px }
+  .listing::after { content:'';position:absolute;inset:auto 0 0;height:1px;pointer-events:none;background:var(--g2);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--decel) }
+  .listing:is(:hover,:focus-within)::after { transform:scaleX(1) }
+  .link-arrow,.diagram a::before { transition:transform .18s var(--decel) }
+  a:is(:hover,:focus-visible) .link-arrow { transform:translate(2px,-2px) }
+
+  .diagram path { animation:draw-link .32s var(--snap) var(--delay) backwards }
+  .diagram a { animation:show-term .21s var(--decel) calc(var(--delay) + .18s) backwards }
+  .diagram a:is(:hover,:focus-visible)::before { transform:rotate(45deg) scale(1.25) }
+  .focus .ref { animation:rise .28s var(--decel) backwards }
+  .focus .ref:nth-child(2) { animation-delay:45ms }
+  .focus .ref:nth-child(3) { animation-delay:90ms }
+  .toc-sheet[open] { animation:sheet-up .3s var(--decel) }
+  .toc-sheet[open]::backdrop { animation:dim .24s var(--snap) }
+  .close-toc { transition:transform .2s var(--snap),border-color .2s var(--decel) }
+  .close-toc:is(:hover,:focus-visible) { transform:rotate(90deg) }
 }

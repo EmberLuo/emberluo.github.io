@@ -12,8 +12,6 @@ kramdown:
   input: GFM
   math_engine: mathjax
   syntax_highlighter: rouge
-plugins:
-  - jekyll-feed
 defaults:
   - scope:
       path: ""

@@ -23,12 +23,15 @@ layout: default
   <div class="index-line">
     <h2>全部笔记 <span>{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span></h2>
     <div class="tools">
-    <label class="choose" hidden>
-      <select aria-label="按课程筛选">
-        <option value="">全部课程</option>
-        {% for group in groups %}<option value="{{ group.name | escape }}">{{ group.name | escape }}（{{ group.size }}）</option>{% endfor %}
-      </select>
-    </label>
+    <details class="picker choose" hidden>
+      <summary><span data-selection>全部课程</span></summary>
+      <div class="options" role="group" aria-label="按课程筛选">
+        <button type="button" value="">全部课程 <span>{{ site.posts.size }} 篇</span></button>
+        {% for group in groups %}
+        <button type="button" value="{{ group.name | escape }}">{{ group.name | escape }} <span>{{ group.size }} 篇</span></button>
+        {% endfor %}
+      </div>
+    </details>
     <label class="query" hidden>
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
       <input type="search" autocomplete="off" aria-label="搜索标题、分类或标签" placeholder="搜索笔记">
