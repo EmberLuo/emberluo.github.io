@@ -20,8 +20,8 @@
   box.hidden = false
   function filter() {
     const words = normalize(input.value).split(/\s+/)
-    items.forEach((item,i) => { item.hidden = !words.every(word => entries[i].includes(word)) })
-    empty.hidden = items.some(item => !item.hidden)
+    items.forEach((item,i) => { item.closest('.listing').hidden = !words.every(word => entries[i].includes(word)) })
+    empty.hidden = items.some(item => !item.closest('.listing').hidden)
   }
   input.addEventListener('input', filter)
   window.addEventListener('pageshow', filter)

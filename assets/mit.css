@@ -26,7 +26,8 @@
 .check input:checked::after { content:'';border:solid var(--g8);border-width:0 2px 2px 0;width:4px;height:8px;transform:translateY(-1px) rotate(45deg) }
 .check:hover,.check input:checked+span { color:var(--g0) }
 .trail,.review-bar { display:flex;justify-content:space-between;gap:14px;align-items:center }
-.lesson h1 { font-size:clamp(30px,4vw,42px);margin:30px 0 20px;text-wrap:balance }
+.lesson h1 { font-size:clamp(28px,3.5vw,39px);margin:25px 0 12px;text-wrap:balance }
+.materials { margin-top:24px;padding-left:16px;border-left:3px solid var(--g0) }
 .materials>div { display:grid;grid-template-columns:4em 1fr;gap:12px;margin:7px 0 }
 .materials strong { font-weight:500;color:var(--g1) }
 .book { margin-top:13px }

@@ -9,11 +9,14 @@
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ember-theme')||'light'}catch(e){}</script>
-  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
-  <script defer src="{{ '/assets/main.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v=2">
+  <script defer src="{{ '/assets/main.js' | relative_url }}?v=2"></script>
+  {% if page.layout == 'lecture' or page.layout == 'note' or page.url == '/concepts/' %}
+  <script defer src="{{ '/assets/network.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
   {% if page.series == 'mit-18-s096' %}
-  <link rel="stylesheet" href="{{ '/assets/mit.css' | relative_url }}">
-  <script defer src="{{ '/assets/mit.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/mit.css' | relative_url }}?v=2">
+  <script defer src="{{ '/assets/mit.js' | relative_url }}?v=2"></script>
   {% endif %}
 </head>
 <body>
@@ -29,7 +32,8 @@
       {{ site.author | escape }}
     </a>
     <nav aria-label="主导航">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>笔记</a>
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'lecture' or page.layout == 'note' or page.series %} aria-current="page"{% endif %}>笔记</a>
+      <a href="{{ '/concepts/' | relative_url }}"{% if page.url == '/concepts/' %} aria-current="page"{% endif %}>知识点</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
       <button type="button" data-theme-switch aria-label="切换深色模式" aria-pressed="false" title="切换明暗" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -42,6 +46,7 @@
   <main id="main" class="wrap">{{ content }}</main>
   <footer class="colophon wrap">
     <span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span>
+    {% include tones.html %}
     <div>
       <a href="https://github.com/{{ site.author }}" rel="me">GitHub <span aria-hidden="true">↗</span></a>
       <a href="{{ '/feed.xml' | relative_url }}">订阅 <span aria-hidden="true">↗</span></a>

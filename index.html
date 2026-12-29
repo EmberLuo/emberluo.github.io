@@ -4,36 +4,39 @@ layout: default
 {% assign lessons = site.posts | where: 'series', 'mit-18-s096' | sort: 'lecture' %}
 {% assign standalone = site.posts | where_exp: 'post', "post.series != 'mit-18-s096'" %}
 {% assign listed = standalone | concat: lessons %}
-<section class="cover{% if site.posts.size == 0 %} cover-empty{% endif %}" aria-labelledby="title">
+<section class="cover" aria-labelledby="title">
   <div class="intro">
+    <div class="plate" lang="en">MACHINE LEARNING</div>
     <h1 id="title">{{ site.title | escape }}</h1>
     <p>{{ site.description | escape }}</p>
-    {% if lessons.size > 0 %}<a class="course-link" href="{{ '/mit-18-s096/' | relative_url }}">MIT 18.S096 · 矩阵微积分讲义与复盘 →</a>{% endif %}
+    {% if lessons.size > 0 %}<a class="course-link" href="{{ '/mit-18-s096/' | relative_url }}">MIT 18.S096　矩阵微积分 <span aria-hidden="true">→</span></a>{% endif %}
   </div>
-  <img class="surface" src="{{ '/assets/surface.svg' | relative_url }}" width="480" height="300" alt="">
+  <div class="plot" aria-label="曲面上的相关知识点" role="group">
+    <img class="surface" src="{{ '/assets/surface.svg' | relative_url }}" width="480" height="300" alt="">
+    <a class="pin peak" href="{{ '/concepts/' | relative_url }}#Hessian">Hessian</a>
+    <a class="pin slope" href="{{ '/concepts/' | relative_url }}#梯度">梯度</a>
+  </div>
 </section>
 <section class="index" aria-label="笔记索引">
   <div class="index-line">
-    <h2>全部笔记{% if site.posts.size > 0 %} <span>{{ site.posts.size }}</span>{% endif %}</h2>
-    {% if site.posts.size > 0 %}
+    <h2>全部笔记 <span>{{ site.posts.size }}</span></h2>
     <label class="query" hidden>
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
       <input type="search" autocomplete="off" aria-label="搜索标题、分类或标签" placeholder="搜索笔记">
       <kbd>/</kbd>
     </label>
-    {% else %}
-    <span class="tones" aria-hidden="true">{% for i in (0..8) %}<i style="background:var(--g{{ i }})"></i>{% endfor %}</span>
-    {% endif %}
   </div>
   {% for note in listed %}
-    <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }} {{ note.date | date: '%Y.%m.%d' }}{% if note.series == 'mit-18-s096' %} MIT 18.S096 18s096 {{ note.description | escape }}{% endif %}">
-      {% if note.series == 'mit-18-s096' %}<span class="lecture-id">第 {{ note.number }} 讲</span>{% else %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
-      <h3>{{ note.title | escape }}</h3>
-      <span class="topic">{% if note.topic %}{{ note.topic | escape }}{% else %}{{ note.categories | first | default: note.tags.first | escape }}{% endif %}</span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-  {% else %}
-    <p class="blank">第一篇笔记整理中。</p>
-  {% endfor %}
+    <article class="listing">
+      <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }} {{ note.keywords | escape }} {{ note.date | date: '%Y.%m.%d' }} {{ note.description | escape }} {% if note.series == 'mit-18-s096' %} MIT 18.S096 18s096 {{ note.topic | escape }}{% endif %}">
+        {% if note.series == 'mit-18-s096' %}<span class="lecture-id">第 {{ note.number }} 讲</span>{% else %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
+        <h3>{{ note.title | escape }}</h3>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="tags">
+        {% for tag in note.tags limit: 2 %}<a href="{{ '/concepts/' | relative_url }}#{{ tag | url_encode | replace: '+', '%20' }}">#{{ tag | escape }}</a>{% endfor %}
+      </div>
+    </article>
+  {% else %}<p class="blank">暂无笔记。</p>{% endfor %}
   <p class="blank" id="no-results" aria-live="polite" hidden>没有找到匹配的笔记。</p>
 </section>

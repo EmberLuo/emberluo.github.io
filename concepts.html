@@ -1,0 +1,48 @@
+---
+layout: default
+permalink: /concepts/
+title: 知识点
+description: 按知识点查找笔记，查看相关概念和引用它们的段落。
+---
+{% assign tags = site.tags | sort %}
+<section class="atlas">
+  <header class="atlas-title">
+    <h1>知识点</h1>
+    <span class="plate" lang="en">CONCEPT INDEX</span>
+  </header>
+  <div class="catalog" hidden>
+    <details class="picker" open>
+      <summary>全部知识点 <span data-total></span></summary>
+      <label class="lookup">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
+        <input type="search" autocomplete="off" aria-label="搜索知识点" placeholder="中英文搜索">
+        <kbd>/</kbd>
+      </label>
+      <nav id="terms" aria-label="选择知识点"></nav>
+      <p hidden role="status">没有匹配的知识点。</p>
+    </details>
+    <section class="focus" aria-live="polite">
+      <div class="definition">
+        <h2></h2>
+        <p lang="en"></p>
+        <p class="meaning"></p>
+      </div>
+      <div class="connections" aria-label="相关知识点" role="group">
+        <div class="diagram"></div>
+        <div class="extra tags"></div>
+      </div>
+      <div class="index-line"><h2>反向链接 <span></span></h2></div>
+      <div class="ref-list"></div>
+    </section>
+  </div>
+  <div class="fallback">
+    {% for pair in tags %}
+    <section id="{{ pair[0] | escape }}">
+      <h2>{{ pair[0] | escape }}</h2>
+      {% assign definition = site.data.concepts[pair[0]] %}
+      <p>{{ definition.text | escape }}</p>
+      {% for post in pair[1] %}<a href="{{ post.url | relative_url }}">{{ post.title | escape }} →</a>{% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</section>

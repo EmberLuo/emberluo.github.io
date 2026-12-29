@@ -1,0 +1,136 @@
+# 每对关联只写一次。反方向的链接会自动生成。
+雅可比矩阵:
+  en: Jacobian
+  text: 把每个输出分量对输入的偏导排成一行。矩阵乘上一个输入方向，得到所有输出沿这个方向的变化率。
+  links: [梯度, 线性映射, JVP, VJP, 行列式, 链式法则]
+微分:
+  en: Differential
+  text: 函数增量里关于输入扰动的一次项。扰动缩小一半，微分也缩小一半。
+  links: [梯度, 线性映射, 隐式微分, 逆矩阵]
+梯度:
+  en: Gradient
+  text: 给定内积后，可以用一个向量表示标量函数的导数。它和任意方向的内积都等于该方向的方向导数。
+  links: [内积, 矩阵梯度, Hessian, 梯度检查]
+线性映射:
+  en: Linear map
+  text: 保持加法和数乘的映射。函数在一点的导数把输入扰动线性地映射到输出的微分。
+  links: [向量化]
+行列式:
+  en: Determinant
+  text: 方阵的行列式给出有向体积的缩放因子。多重积分换元使用它的绝对值。
+  links: [逆矩阵, 特征值]
+链式法则:
+  en: Chain rule
+  text: 复合函数的导数由各层导数依次复合得到。用矩阵表示时，最先作用于输入的矩阵在最右边。
+  links: [反向传播, 自动微分, 隐式微分]
+JVP:
+  en: Jacobian–vector product
+  text: 给定输入方向 v，计算 Jv。一次前向计算就能得到所有输出沿 v 的方向导数。
+  links: [VJP, 对偶数, 自动微分]
+VJP:
+  en: Vector–Jacobian product
+  text: 左乘雅可比矩阵得到 vᵀJ。用列向量记录梯度时，等价地计算 Jᵀv。
+  links: [反向传播, 伴随法, Softmax]
+反向传播:
+  en: Backpropagation
+  text: 从损失开始，按计算图的逆拓扑顺序计算各节点的梯度。一个变量用在多处时，要累加每条路径的贡献。
+  links: [计算图, 自动微分, Softmax, 伴随法]
+向量化:
+  en: Vectorization
+  text: 按约定的顺序把矩阵元素排成一个向量。这里按列排列，坐标顺序一变，对应的导数矩阵也会变。
+  links: [Kronecker 积, 矩阵梯度]
+Kronecker 积:
+  en: Kronecker product
+  text: 用第一个矩阵的每个元素分别乘第二个矩阵，把结果按原位置排成分块矩阵。
+  links: [线性映射]
+有限差分:
+  en: Finite differences
+  text: 用相邻点的函数值估计导数。步长过大时截断误差明显，过小时相减会损失有效数字。
+  links: [梯度检查, 二阶导数, 特征向量]
+梯度检查:
+  en: Gradient checking
+  text: 选取几个方向，将梯度预测的方向导数与数值差商比较。只测一个方向可能漏掉与该方向正交的误差。
+  links: [自动微分, HVP]
+内积:
+  en: Inner product
+  text: 内积规定了长度和正交的含义。对同形实矩阵，Frobenius 内积就是对应元素的乘积之和。
+  links: [矩阵梯度, 伴随法]
+矩阵梯度:
+  en: Matrix gradient
+  text: 在 Frobenius 内积下，将标量损失对每个矩阵元素的偏导排回原位置，得到与参数同形的矩阵。
+  links: [逆矩阵]
+牛顿法:
+  en: Newton’s method
+  text: 在当前点用线性近似代替原方程，解出修正量。把这一方法用于梯度为零的方程，就得到求驻点的牛顿法。
+  links: [Hessian, 隐式微分]
+隐式微分:
+  en: Implicit differentiation
+  text: 当变量由方程确定时，直接对方程两边求导，再解出这个变量随参数的变化。
+  links: [伴随法, 灵敏度]
+伴随法:
+  en: Adjoint method
+  text: 通过一个伴随方程消去状态的扰动。参数很多而目标只有一个标量时，可以省去逐个参数求解的开销。
+  links: [灵敏度, 常微分方程]
+逆矩阵:
+  en: Inverse matrix
+  text: 可逆方阵和它的逆相乘恒等于单位矩阵。对这个恒等式求微分，可以推导逆矩阵的导数。
+对偶数:
+  en: Dual numbers
+  text: 对偶数形如 a + bε，其中 ε² = 0。用实部记录函数值，ε 的系数就可以记录方向导数。
+  links: [自动微分]
+自动微分:
+  en: Automatic differentiation
+  text: 把程序分解成导数已知的基本运算，按链式法则计算整个程序的导数。
+  links: [计算图]
+计算图:
+  en: Computational graph
+  text: 用有向图记录运算间的依赖关系。节点记录中间结果，边表示哪些运算用到了它。
+  links: [HVP]
+常微分方程:
+  en: Ordinary differential equation · ODE
+  text: 描述单个自变量、未知函数及其导数之间的关系。给定初值后可以研究解对参数的依赖。
+  links: [灵敏度, 欧拉–拉格朗日方程]
+灵敏度:
+  en: Sensitivity
+  text: 状态对参数的导数。对原微分方程求参数导数，可以得到与状态一起积分的灵敏度方程。
+泛函:
+  en: Functional
+  text: 以函数为输入、以标量为输出的映射。例如给定整条轨迹，计算它的总能量。
+  links: [变分法, 欧拉–拉格朗日方程]
+变分法:
+  en: Calculus of variations
+  text: 通过扰动函数来研究泛函的极值。哪些扰动可以取，取决于端点等约束。
+  links: [欧拉–拉格朗日方程, 微分]
+欧拉–拉格朗日方程:
+  en: Euler–Lagrange equation
+  text: 对积分型泛函求一阶变分，分部积分后由任意允许扰动的系数为零得到的驻值条件。
+期望的导数:
+  en: Differentiation of expectations
+  text: 求期望对参数的导数时，要考虑采样分布是否随参数变化。逐样本求导后再平均需要额外的条件。
+  links: [重参数化, 梯度检查]
+重参数化:
+  en: Reparameterization
+  text: 用与参数无关的噪声和含参数的变换表示随机样本。高斯采样可以写成均值加标准差乘标准正态噪声。
+  links: [自动微分]
+二阶导数:
+  en: Second derivative
+  text: 一阶导数的导数。它作用于两个方向，对其中任一方向都线性。
+  links: [Hessian, HVP]
+Hessian:
+  en: Hessian matrix · 海森矩阵
+  text: 实值函数的二阶偏导组成的矩阵。在驻点处，如果它同时有正特征值和负特征值，该点就是鞍点。
+  links: [HVP, 特征值]
+HVP:
+  en: Hessian–vector product
+  text: Hessian 矩阵与向量的乘积。它表示梯度沿指定方向的变化率，可以直接通过自动微分计算。
+特征值:
+  en: Eigenvalue
+  text: 若非零向量经过线性变换后等于自身的某个倍数，这个倍数就是相应的特征值。
+  links: [特征向量]
+特征向量:
+  en: Eigenvector
+  text: 满足 Aq = λq 的非零向量 q。对实对称矩阵，相邻特征值越接近，相应的特征向量可能对扰动越敏感。
+  links: [内积]
+Softmax:
+  en: Normalized exponential function
+  text: 将各项得分取指数后再除以指数和，得到总和为 1 的概率。所有得分同时加上同一个常数，概率不变。
