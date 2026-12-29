@@ -2,31 +2,55 @@
 
 [访问博客](https://emberluo.github.io/) · [新建笔记](https://github.com/EmberLuo/emberluo.github.io/new/main/_posts) · [订阅更新](https://emberluo.github.io/feed.xml)
 
-## 发布笔记
+## 用 Obsidian 写课后笔记
 
-1. 打开 [`_posts`](./_posts)，选择 **Add file → Create new file**。
-2. 文件名采用 `YYYY-MM-DD-英文短名.md`，例如 `2026-12-28-attention.md`。日期换成发布当天，使用北京时间。
-3. 填写文首信息和正文，把修改提交到 `main`。GitHub Pages 会自动更新博客。
+第一次在终端运行 `git clone https://github.com/EmberLuo/emberluo.github.io.git`。在 Obsidian 里选择「打开本地仓库」，选刚下载的整个文件夹。之后每次开始写前在仓库根目录运行 `git pull --ff-only`。
 
-```markdown
+- 在「文件与链接」中把新建笔记的位置设为「当前文件所在的文件夹」，附件放到 `assets/images`。建议开启自动更新内部链接，使用 Wiki 链接和基于仓库根目录的绝对路径。
+- 笔记放在 `_posts/课程名/YYYY-MM-DD-标题.md`。文件名要有日期，使用北京时间，当天或以前的笔记才会显示。可用中文。如需同一天排序，用 `01-`、`02-` 区分。
+- 首页按一级文件夹分组，组内按路径排序。子文件夹归入同一门课。直接放在 `_posts/` 的文件归入「独立笔记」。课程筛选可以和搜索一起用。首页搜索会匹配课程、标题、别名、文首标签、日期等信息，正文标签可在知识点页查找。
+- 文件路径影响文章网址。已有外链的文章可在属性里指定固定的 `permalink`。MIT 18.S096 八讲已设置固定网址。它的讲义和复盘进度由专用模板提供。
+- 可以直接写正文，网页会从文件名提取标题。如果使用 Obsidian 的核心插件「模板」，把模板文件夹设为 `_templates`。插入「课程笔记」后可修改 title，删掉标题里的日期，按需填 tags 和 aliases。
+
+例如新建 `_posts/CS336/2026-01-03-分词.md`，下面的内容可以直接用。
+
+~~~markdown
 ---
-title: "注意力机制的缩放因子"
-categories: [模型原理]
-tags: [Transformer, Attention]
+title: BPE 分词
+tags: [分词, 语言模型]
+aliases: [子词编码]
 ---
 
-## 问题
+## 训练步骤
 
-为什么点积需要除以键向量维度的平方根？
+每轮合并出现次数最多的相邻符号对。合并后要更新哪些计数？
 
-$$
-\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
-$$
-```
+> [!note] 复习
+> 比较同一个词在不同词表下的切分结果。
 
-标题必填，分类和标签可省略。段内公式用 `$$x^2$$`，独立公式的两个 `$$` 分别单独占一行。代码块可在开头的三个反引号后加语言名，例如 `python`。文中有公式时按需加载 MathJax。
+- [ ] 手算前两轮合并
+~~~
 
-把图片放进 `assets/images/` 后，可用 `![图片说明](/assets/images/example.png)` 插入正文。独立笔记按日期倒序排列，课程笔记按讲次排列。首页可按 `/` 搜索标题、分类、文首标签或日期，按 `Esc` 清空搜索。
+在仓库根目录检查变更，再提交要公开的文件。
+
+~~~bash
+git status --short
+git add -- _posts/CS336/2026-01-03-分词.md
+# 如果插入了图片，也要 git add 对应的图片文件
+git diff --cached --stat
+git commit -m "添加 CS336 分词笔记"
+git push origin main
+~~~
+
+GitHub Pages 会自动更新。仓库是公开的，私人笔记请放在另一个库里。`.obsidian/` 和 `.trash/` 已被 Git 忽略。
+
+### 网页支持的写法
+
+- 普通 Markdown、表格、脚注、代码围栏、只读任务列表、简单行内公式 `$x_i^2$` 和独立公式。复杂公式建议单独成段，上下各一行 `$$`。Jekyll 会先解析 Markdown，含竖线、下划线等的复杂行内公式可能需要调整。
+- 正文用 `#机器学习/分词` 标注知识点，标签前留空格。支持 `==高亮==` 和基本的 `> [!note] 标题` 提示块，提示块始终展开。
+- 图片放在 `assets/images/`，写作 `![[图.png|360]]` 或 `![[assets/images/图.png]]`。网页会把图片转为灰度。
+- 支持 `[[#训练步骤]]`、`[[子词编码]]` 和 `[[_posts/CS336/2026-01-03-分词#训练步骤|BPE]]`。重名时先查当前目录，再查同课的唯一匹配，仍有歧义时保留原文。跨课建议用完整路径。
+- 插件查询、Canvas、块引用、整篇笔记或 PDF 嵌入、折叠提示块和 Obsidian 注释语法不受支持。`%%注释%%` 在网页和仓库中可能可见。Obsidian 专用格式由网页脚本处理，RSS 阅读器可能显示原始字符。
 
 ## 双向链接
 

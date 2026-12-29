@@ -13,7 +13,7 @@ layout: null
         {%- assign table = false -%}
         {%- for line in lines -%}
           {%- if line contains '<table' -%}{%- assign table = true -%}{%- endif -%}
-          {%- if table or line contains '<h2 ' or line contains '<h3 ' or line contains 'href=' or line contains '[[' or line contains '<pre' or line contains '</pre>' or line contains '\[' or line contains '\]' -%}
+          {%- if table or line contains '<h2 ' or line contains '<h3 ' or line contains 'href=' or line contains '[[' or line contains '#' or line contains '<pre' or line contains '</pre>' or line contains '\[' or line contains '\]' -%}
             {{- line }}
           {%- endif -%}
           {%- if line contains '</table>' -%}{%- assign table = false -%}{%- endif -%}
@@ -23,6 +23,8 @@ layout: null
         url: {{ item.url | relative_url | jsonify }},
         title: {{ item.title | jsonify }},
         slug: {{ item.slug | jsonify }},
+        file: {{ item.path | remove_first: '_posts/' | jsonify }},
+        aliases: {{ item.aliases | jsonify }},
         label: {% if item.lecture %}"第 {{ item.number }} 讲"{% else %}"{{ item.date | date: '%Y.%m.%d' }}"{% endif %},
         tags: {{ item.tags | jsonify }},
         outline: {{ outline | jsonify }}
@@ -67,8 +69,13 @@ layout: null
     note.sections = [...note.source.querySelectorAll('h2[id],h3[id]')]
     note.tags = new Set(note.tags)
     byPath.set(path(note.url), note)
-    byName.set(note.slug, note)
-    byName.set(note.title, note)
+    const file = note.file.replace(/\.md$/i, '')
+    note.folder = file.split('/').slice(0,-1).join('/')
+    const aliases = [note.title, note.slug, file, file.split('/').pop(), ...[].concat(note.aliases || [])]
+    for (const key of new Set(aliases)) {
+      if (!byName.has(key)) byName.set(key, [])
+      byName.get(key).push(note)
+    }
   }
 
   // Kramdown also recognises a headerless table in a single line containing
@@ -96,27 +103,55 @@ layout: null
 
   // Do not change literal code, existing links or TeX. Resolve a title or a
   // filename before treating an unrecognised name as a new concept.
-  function wikify(root) {
+  function resolve(name, source) {
+    const key = name.replace(/^_posts\//, '').replace(/\.md$/i, '')
+    const matches = byName.get(key) || []
+    if (matches.length < 2) return matches[0]
+    const sameFolder = matches.filter(n => n.folder === source.folder)
+    if (sameFolder.length === 1) return sameFolder[0]
+    const course = source.folder.split('/')[0]
+    const local = matches.filter(n => n.folder.split('/')[0] === course)
+    return local.length === 1 ? local[0] : null
+  }
+  function wikify(root, source) {
     restoreAliases(root)
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
     const nodes = []
     while (walker.nextNode()) {
       const text = walker.currentNode
-      if (text.data.includes('[[') && !text.parentElement?.closest('pre,code,kbd,samp,a,script,style,textarea,mjx-container,.math')) nodes.push(text)
+      if (/[#=]|\[\[/.test(text.data) && !text.parentElement?.closest('pre,code,kbd,samp,a,script,style,textarea,mjx-container,.math')) nodes.push(text)
     }
     for (const text of nodes) {
       const parts = document.createDocumentFragment()
-      const tokens = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$[^$\n]+\$|\[\[([^\[\]\n|]+?)(?:\|([^\[\]\n]+))?\]\]/g
+      const tokens = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|(!?)\[\[([^\[\]\n|]+?)(?:\|([^\[\]\n]+))?\]\]|==([^=\n]+)==|(?:^|\s)#([\p{L}\p{N}_/-]+)/gu
       let end = 0
       for (const match of text.data.matchAll(tokens)) {
-        if (!match[1]) continue
-        const [name, heading] = match[1].split('#').map(x => x.trim())
-        if (!name) continue
-        const dest = byName.get(name)
-        const section = dest?.sections.find(s => s.id === heading || s.textContent.trim() === heading)
-        const href = dest ? dest.url + (section ? fragment(section.id) : '') : base + fragment(name)
-        const label = match[2]?.trim() || (heading && dest ? heading : name)
-        parts.append(text.data.slice(end, match.index), link(href, label))
+        const [, embed, target, alias, highlight, tag] = match
+        let element, start = match.index
+        if (tag) {
+          if (!/[\p{L}_]/u.test(tag)) continue
+          start += match[0].indexOf('#')
+          element = link(base + fragment(tag), '#' + tag)
+        } else if (highlight) {
+          element = node('mark', highlight)
+        } else if (embed) {
+          const file = target.trim().replace(/^\/?assets\/images\//, '')
+          if (!/\.(png|webp|jpe?g|gif|svg|avif)$/i.test(file) || file.includes('..')) continue
+          element = node('img')
+          element.src = {{ '/assets/images/' | relative_url | jsonify }} + file.split('/').map(encodeURIComponent).join('/')
+          const width = /^\d{1,4}$/.test(alias || '')
+          if (width) element.width = Number(alias)
+          element.alt = width || !alias ? file.split('/').pop() : alias
+          element.loading = 'lazy'
+        } else if (target) {
+          const [name, heading] = target.split('#').map(x => x.trim())
+          const dest = name ? resolve(name,source) : source
+          if (dest === null) continue // ambiguous filename, require the path
+          const section = dest?.sections.find(s => s.id === heading || s.textContent.trim() === heading)
+          const href = dest ? dest.url + (section ? fragment(section.id) : '') : base + fragment(name)
+          element = link(href, alias?.trim() || (heading && dest ? heading : name))
+        } else continue
+        parts.append(text.data.slice(end, start), element)
         end = match.index + match[0].length
       }
       if (end) {
@@ -126,7 +161,7 @@ layout: null
     }
   }
   for (const note of notes) {
-    wikify(note.source)
+    wikify(note.source, note)
     let section = null
     for (const item of note.source.querySelectorAll('h2[id],h3[id],a[href]')) {
       if (item.tagName !== 'A') { section = item; continue }
@@ -181,7 +216,16 @@ layout: null
   const note = byPath.get(path(location.pathname))
   if (article && note) {
     const body = article.querySelector('.prose')
-    wikify(body)
+    wikify(body, note)
+    for (const quote of body.querySelectorAll('blockquote')) {
+      const first = quote.querySelector('p')?.firstChild
+      if (first?.nodeType !== Node.TEXT_NODE) continue
+      const marker = first.data.match(/^\[!([\w-]+)\][+-]?[ \t]*([^\n]*)\n?/)
+      if (!marker) continue
+      quote.classList.add('callout')
+      first.before(node('strong', marker[2].trim() || marker[1].toUpperCase()))
+      first.deleteData(0, marker[0].length)
+    }
     const tags = article.querySelector('[data-tags]')
     tags.replaceChildren(...[...note.tags].map(name => link(base + fragment(name), '#' + name)))
     for (const a of body.querySelectorAll('a[href]')) {

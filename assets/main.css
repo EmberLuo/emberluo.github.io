@@ -26,7 +26,7 @@
 body { margin:0;display:flex;min-height:100vh;min-height:100svh;flex-direction:column;background:var(--g8);color:var(--g0);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere }
 main { flex:1 }
 .wrap { width:min(100% - 112px,1112px);margin-inline:auto }
-h1,h2,h3,p { margin:0 }
+h1,h2,h3,h4,p { margin:0 }
 a { color:inherit;text-decoration:none;text-underline-offset:.28em }
 button,input { font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0 }
 button,summary { cursor:pointer }
@@ -34,7 +34,7 @@ svg,img { display:block }
 .link-arrow { display:inline-block;vertical-align:-.12em;flex:none }
 .skip { position:fixed;top:-8rem;left:1rem;padding:.6rem 1rem;background:var(--g0);color:var(--g8);z-index:10 }
 .skip:focus { top:1rem }
-.bar,.brand,.tabs,.colophon,.colophon div,.index-line,.query,.lookup,.tones,.meta,.neighbors,.tags,.plate { display:flex;align-items:center }
+.bar,.brand,.tabs,.colophon,.colophon div,.index-line,.query,.lookup,.meta,.neighbors,.tags,.plate { display:flex;align-items:center }
 .index-line,.colophon,.neighbors { justify-content:space-between }
 .bar,.plate,.intro h1,.course-link,.index-line h2 span,.lecture-id,time,.tags,.colophon { font-family:var(--ui);font-stretch:112%;font-variant-numeric:tabular-nums }
 .masthead { border-bottom:1px solid var(--g7) }
@@ -61,8 +61,6 @@ svg,img { display:block }
 .colophon { padding:26px 0 34px;border-top:1px solid var(--g6);font-size:13px;color:var(--g3) }
 .colophon div { gap:26px }
 .colophon a:hover,.back:hover,.neighbors a:hover { text-decoration:underline;text-decoration-thickness:1px;color:var(--g0) }
-.tones { border:1px solid var(--g7) }
-.tones i { width:13px;height:9px }
 
 /* Course cover */
 .cover { display:grid;grid-template-columns:45% 55%;align-items:center;margin:40px 0 52px }
@@ -122,8 +120,8 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
 .row .lecture-id { display:flex;align-items:baseline;gap:8px }
 .lecture-id b { font-size:24px;color:var(--g2);font-weight:600;letter-spacing:-.03em }
 .lecture-id small { font-size:10px;letter-spacing:.13em;font-weight:700;order:-1 }
-.row h3 { font-size:20px;line-height:1.45;letter-spacing:-.018em;font-weight:600;padding-right:265px;transition:transform .25s var(--decel) }
-.row:hover h3 { transform:translateX(6px) }
+.row h4 { font-size:20px;line-height:1.45;letter-spacing:-.018em;font-weight:600;padding-right:265px;transition:transform .25s var(--decel) }
+.row:hover h4 { transform:translateX(6px) }
 .row .arrow { color:var(--g3);transition:transform .24s var(--decel),color .24s var(--decel) }
 .row:hover .arrow { transform:translateX(4px);color:var(--g0) }
 .ref:hover strong { text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em }
@@ -237,7 +235,7 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .intro h1 { margin:14px 0 }
   .course-link { margin-top:22px }
   .row { grid-template-columns:86px minmax(0,1fr) 20px;gap:14px }
-  .row h3 { font-size:19px;padding-right:225px }
+  .row h4 { font-size:19px;padding-right:225px }
   .listing .tags { right:44px;gap:12px;max-width:200px }
   .paper,.catalog { grid-template-columns:190px minmax(0,1fr);gap:40px }
   .diagram :is(a,strong) { font-size:14px;padding:9px 12px }
@@ -251,7 +249,7 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .paper .trail span { display:none }
   .intro h1 { font-size:clamp(38px,6.6vw,58px) }
   .intro p { font-size:14px }
-  .row h3 { padding-right:40px }
+  .row h4 { padding-right:40px }
   .listing .tags { position:static;transform:none;justify-content:start;max-width:none;gap:15px;margin:-43px 40px 0 100px;min-height:43px;align-items:flex-start;width:fit-content }
   .row { padding:18px 0 48px }
 }
@@ -279,7 +277,6 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .diagram :is(a,strong) { font-size:14px;padding:9px 7px }
   .colophon { font-size:12px;padding:20px 0 26px }
   .colophon div { gap:16px }
-  .tones i { height:8px;width:8px }
 }
 @media(max-width:650px) {
   .wrap { width:calc(100% - 40px) }
@@ -296,7 +293,7 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .index-line h2,.references .index-line h2 { font-size:17px }
   .index-line h2 span { font-size:13px }
   .row { grid-template-columns:1fr 20px;gap:6px 12px;padding:16px 0 18px }
-  .row h3 { grid-row:2;grid-column:1;padding-right:0;font-size:18px }
+  .row h4 { grid-row:2;grid-column:1;padding-right:0;font-size:18px }
   .row .arrow { grid-column:2;grid-row:2;font-size:17px }
   .row time,.row .lecture-id { font-size:13px }
   .listing .tags { position:absolute;right:0;top:11px;font-size:12px;min-height:0;margin:0;max-width:calc(100% - 85px);gap:12px }
@@ -325,7 +322,6 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
   .diagram strong { font-size:14px;max-width:31% }
 }
 @media(max-width:420px) {
-  .tones { display:none }
 }
 @media(max-width:360px) {
   .wrap { width:calc(100% - 30px) }
@@ -359,4 +355,29 @@ html:has(.toc-sheet[open]) { overflow:hidden }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none!important;animation:none!important }
+}
+
+/* Course index */
+#courses { scroll-margin-top:20px }
+.tools,.course-group header { display:flex;align-items:center;gap:18px }
+.choose { position:relative;border-right:1px solid var(--g6);padding-right:16px }
+.choose select { appearance:none;background:var(--g8);color:var(--g1);font:500 15px var(--ui);border:0;border-radius:0;max-width:22vw;padding:7px 24px 7px 0;cursor:pointer;text-overflow:ellipsis }
+.choose::after { content:'';position:absolute;right:20px;top:38%;border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg);pointer-events:none }
+.course-group header { flex-wrap:wrap;padding:16px 0;gap:6px 12px;border-bottom:1px solid var(--g6);font:550 14px var(--ui);color:var(--g3) }
+.course-group h3 { display:flex;align-items:center;gap:12px;color:var(--g0);font-size:17px;font-stretch:112% }
+.course-group h3::before { content:'';height:1em;width:5px;flex:none;background:currentColor }
+.course-group+.course-group { margin-top:30px;border-top:2px solid var(--g1) }
+.syllabus-link { margin-left:auto;color:var(--g1) }
+.syllabus-link:hover { text-decoration:underline }
+.prose mark { color:var(--g0);background:var(--g6) }
+.prose .callout { border-left:3px solid var(--g1);padding:.8em 1em;background:var(--g7);color:var(--g1) }
+.callout strong:first-child { display:block }
+.task-list-item { list-style:none }
+.task-list-item input { margin:0 8px 0 -1.25em;filter:grayscale(1) }
+@media(max-width:760px) {
+  #courses .index-line { flex-wrap:wrap;gap:10px }
+  .tools { width:100%;justify-content:space-between;gap:8px }
+  .choose select { font-size:16px;max-width:42vw }
+  .course-group h3 { font-size:15px;gap:8px }
+  .course-group header { font-size:13px }
 }

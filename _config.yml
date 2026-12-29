@@ -5,7 +5,7 @@ url: "https://emberluo.github.io"
 baseurl: ""
 lang: "zh-CN"
 timezone: Asia/Shanghai
-permalink: /notes/:year/:month/:day/:title/
+permalink: /notes/:path/
 future: false
 markdown: kramdown
 kramdown:

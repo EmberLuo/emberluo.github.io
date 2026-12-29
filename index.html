@@ -1,15 +1,14 @@
 ---
 layout: default
 ---
-{% assign lessons = site.posts | where: 'series', 'mit-18-s096' | sort: 'lecture' %}
-{% assign standalone = site.posts | where_exp: 'post', "post.series != 'mit-18-s096'" %}
-{% assign listed = standalone | concat: lessons %}
+{% assign ordered = site.posts | sort: 'path' %}
+{% assign groups = ordered | group_by_exp: 'n', "n.path | remove_first: '_posts/' | split: '/' | pop | first | default: '独立笔记'" %}
 <section class="cover" aria-labelledby="title">
   <div class="intro">
     <div class="plate" lang="en">MACHINE LEARNING</div>
     <h1 id="title">{{ site.title | escape }}</h1>
     <p>{{ site.description | escape }}</p>
-    {% if lessons.size > 0 %}<a class="course-link" href="{{ '/mit-18-s096/' | relative_url }}"><span>MIT 18.S096　矩阵微积分</span></a>{% endif %}
+    <a class="course-link" href="#courses"><span>浏览课程</span></a>
   </div>
   <div class="plot" aria-label="曲面上的相关知识点" role="group">
     <img class="surface" src="{{ '/assets/surface.svg' | relative_url }}" width="480" height="300" alt="">
@@ -20,26 +19,43 @@ layout: default
   </div>
   <script defer src="{{ '/assets/surface.js' | relative_url }}?v=3"></script>
 </section>
-<section class="index" aria-label="笔记索引">
+<section id="courses" class="index" aria-label="笔记索引">
   <div class="index-line">
     <h2>全部笔记 <span>{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span></h2>
+    <div class="tools">
+    <label class="choose" hidden>
+      <select aria-label="按课程筛选">
+        <option value="">全部课程</option>
+        {% for group in groups %}<option value="{{ group.name | escape }}">{{ group.name | escape }}（{{ group.size }}）</option>{% endfor %}
+      </select>
+    </label>
     <label class="query" hidden>
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
       <input type="search" autocomplete="off" aria-label="搜索标题、分类或标签" placeholder="搜索笔记">
       <kbd>/</kbd>
     </label>
+    </div>
   </div>
-  {% for note in listed %}
+  {% for group in groups %}
+  <section class="course-group" data-course="{{ group.name | escape }}">
+    <header>
+      <h3>{{ group.name | escape }}</h3><span>{{ group.size }} 篇</span>
+      {% assign mit = group.items | where: 'series', 'mit-18-s096' %}
+      {% if mit.size > 0 %}<a class="syllabus-link" href="{{ '/mit-18-s096/' | relative_url }}">讲义与复盘进度 {% include arrow.html %}</a>{% endif %}
+    </header>
+  {% for note in group.items %}
     <article class="listing">
-      <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }} {{ note.keywords | escape }} {{ note.date | date: '%Y.%m.%d' }} {{ note.description | escape }} {% if note.series == 'mit-18-s096' %} MIT 18.S096 18s096 {{ note.topic | escape }}{% endif %}">
+      <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ group.name | escape }} {{ note.aliases | join: ' ' | escape }} {{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }} {{ note.keywords | escape }} {{ note.date | date: '%Y.%m.%d' }} {{ note.description | escape }} {% if note.series == 'mit-18-s096' %} MIT 18.S096 18s096 {{ note.topic | escape }}{% endif %}">
         {% if note.series == 'mit-18-s096' %}<span class="lecture-id"><b>{{ note.number }}</b><small lang="en">LEC</small></span>{% else %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
-        <h3>{{ note.title | escape }}</h3>
+        <h4>{{ note.title | escape }}</h4>
         <svg class="arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg>
       </a>
       <div class="tags">
         {% for tag in note.tags limit: 2 %}<a href="{{ '/concepts/' | relative_url }}#{{ tag | url_encode | replace: '+', '%20' }}">#{{ tag | escape }}</a>{% endfor %}
       </div>
     </article>
+  {% endfor %}
+  </section>
   {% else %}<p class="blank">暂无笔记。</p>{% endfor %}
   <p class="blank" id="no-results" aria-live="polite" hidden>没有找到匹配的笔记。</p>
 </section>

@@ -17,21 +17,43 @@
   const empty = document.getElementById('no-results')
   const normalize = s => s.normalize('NFKC').toLowerCase().trim()
   const entries = items.map(item => normalize(item.textContent + ' ' + item.dataset.keywords))
-  box.hidden = false
+  const select = document.querySelector('.choose select')
+  const groups = [...document.querySelectorAll('.course-group')]
+  select.parentElement.hidden = box.hidden = false
   function filter() {
     const words = normalize(input.value).split(/\s+/)
     let visible = 0
     items.forEach((item, i) => {
       const row = item.closest('.listing')
-      row.hidden = !words.every(word => entries[i].includes(word))
+      const group = row.closest('.course-group')
+      row.hidden = (select.value && group.dataset.course !== select.value) || !words.every(word => entries[i].includes(word))
       if (!row.hidden) row.style.setProperty('--order', Math.min(visible++, 5))
     })
+    for (const group of groups) {
+      const count = group.querySelectorAll('.listing:not([hidden])').length
+      group.hidden = !count
+      group.querySelector('header span').textContent = count + ' 篇'
+    }
     box.closest('.index-line').querySelector('h2 span').textContent = String(visible).padStart(2, '0')
     box.closest('.index').classList.toggle('filtered', Boolean(input.value))
     empty.hidden = visible > 0
   }
   input.addEventListener('input', filter)
-  window.addEventListener('pageshow', filter)
+  function restore() {
+    select.value = new URLSearchParams(location.search).get('course') || ''
+    if (select.selectedIndex < 0) select.value = ''
+    filter()
+  }
+  select.addEventListener('change', () => {
+    const url = new URL(location.href)
+    if (select.value) url.searchParams.set('course', select.value)
+    else url.searchParams.delete('course')
+    history.pushState(null, '', url)
+    filter()
+  })
+  window.addEventListener('pageshow', restore)
+  window.addEventListener('popstate', restore)
+  restore()
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
     if (event.key === '/' && document.activeElement !== input) {
