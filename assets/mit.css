@@ -1,7 +1,7 @@
 /* MIT 18.S096 uses the site's existing nine tones. */
 .course { max-width:820px;margin:52px auto 90px }
 .course-head { margin:42px 0 20px }
-.course-head .eyebrow,.ordinal,.trail span { font:14px var(--mono);letter-spacing:.04em }
+.course-head .eyebrow,.ordinal,.trail span { font:14px var(--ui);letter-spacing:.04em }
 .course-head h1 { font-size:clamp(36px,6vw,58px);letter-spacing:-.035em;line-height:1.35;margin:10px 0 8px }
 .course-head [lang] { color:var(--g3);font-size:18px }
 .booklinks,.chapters { display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline }
@@ -86,3 +86,7 @@ summary { cursor:pointer }
 @media(max-width:360px) {
   .lesson .prose mjx-container[display] { font-size:91%!important }
 }
+.progress { display:grid;justify-items:end;gap:4px;font-family:var(--ui) }
+.ticks { display:flex;gap:3px }
+.ticks i { width:10px;height:4px;background:var(--g6) }
+.ticks .done { background:var(--g0) }

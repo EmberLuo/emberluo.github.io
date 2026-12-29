@@ -1,6 +1,7 @@
 (() => {
   const marks = Array.from(document.querySelectorAll('[data-review]'))
   const count = document.querySelector('[data-count]')
+  const ticks = document.querySelector('.ticks')
   const hint = document.querySelector('[data-local]')
   const key = box => 'ember:18s096:2023:' + box.dataset.review
   function refresh() {
@@ -11,7 +12,8 @@
       })
       if (count) {
         count.textContent = '已复盘 ' + marks.filter(box => box.checked).length + ' / ' + marks.length
-        count.hidden = false
+        count.hidden = ticks.hidden = false
+        marks.forEach((box, i) => ticks.children[i].classList.toggle('done', box.checked))
       }
       if (hint) hint.hidden = false
     } catch {
@@ -20,7 +22,7 @@
   }
   function hideControls() {
     marks.forEach(box => { box.parentElement.hidden = true })
-    if (count) count.hidden = true
+    if (count) count.hidden = ticks.hidden = true
     if (hint) hint.hidden = true
   }
   marks.forEach(box => box.addEventListener('change', () => {

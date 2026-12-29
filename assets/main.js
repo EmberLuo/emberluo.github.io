@@ -20,8 +20,15 @@
   box.hidden = false
   function filter() {
     const words = normalize(input.value).split(/\s+/)
-    items.forEach((item,i) => { item.closest('.listing').hidden = !words.every(word => entries[i].includes(word)) })
-    empty.hidden = items.some(item => !item.closest('.listing').hidden)
+    let visible = 0
+    items.forEach((item, i) => {
+      const row = item.closest('.listing')
+      row.hidden = !words.every(word => entries[i].includes(word))
+      if (!row.hidden) row.style.setProperty('--order', Math.min(visible++, 5))
+    })
+    box.closest('.index-line').querySelector('h2 span').textContent = String(visible).padStart(2, '0')
+    box.closest('.index').classList.toggle('filtered', Boolean(input.value))
+    empty.hidden = visible > 0
   }
   input.addEventListener('input', filter)
   window.addEventListener('pageshow', filter)

@@ -203,6 +203,33 @@ layout: null
     })
     if (toc.length || note.refs.length) rail.hidden = false
     else article.classList.add('single')
+    if (toc.length && typeof HTMLDialogElement !== 'undefined') {
+      const sheet = node('dialog', '', 'toc-sheet')
+      sheet.setAttribute('aria-label', '本篇目录')
+      const bar = node('div')
+      const close = node('button', '×', 'close-toc')
+      close.setAttribute('aria-label', '关闭目录')
+      bar.append(node('strong', '本篇目录'), close)
+      sheet.append(bar, rail.querySelector('ol').cloneNode(true))
+      document.body.append(sheet)
+      const menu = node('button', '目录', 'open-toc')
+      menu.setAttribute('aria-haspopup', 'dialog')
+      document.querySelector('.tabs').append(menu)
+      menu.addEventListener('click', () => {
+        sheet.querySelectorAll('li a').forEach((a,i) => {
+          if (i === selected) a.setAttribute('aria-current','location')
+          else a.removeAttribute('aria-current')
+        })
+        sheet.showModal()
+      })
+      sheet.addEventListener('click', event => {
+        if (event.target.closest('a,button') || (event.target === sheet &&
+            event.clientY < sheet.getBoundingClientRect().top)) sheet.close()
+      })
+      matchMedia('(max-width:900px)').addEventListener('change', event => {
+        if (!event.matches && sheet.open) sheet.close()
+      })
+    }
     let selected
     function track() {
       const i = headings.filter(h => h.getBoundingClientRect().top <= 100).length - 1
@@ -277,7 +304,8 @@ layout: null
       const rows = before ? left : max - left
       const y = 50 + ((before ? i : i - left) - (rows - 1) / 2) * (rows === 3 ? 32 : 42)
       const line = document.createElementNS(svg.namespaceURI, 'path')
-      line.setAttribute('d', 'M50 50 L' + x + ' ' + y)
+      const bend = before ? 33.5 : 66.5
+      line.setAttribute('d', 'M50 50 H' + bend + ' V' + y + ' H' + x)
       svg.append(line)
       a.style.left = x + '%'
       a.style.top = y + '%'

@@ -9,17 +9,20 @@ layout: default
     <div class="plate" lang="en">MACHINE LEARNING</div>
     <h1 id="title">{{ site.title | escape }}</h1>
     <p>{{ site.description | escape }}</p>
-    {% if lessons.size > 0 %}<a class="course-link" href="{{ '/mit-18-s096/' | relative_url }}">MIT 18.S096　矩阵微积分 <span aria-hidden="true">→</span></a>{% endif %}
+    {% if lessons.size > 0 %}<a class="course-link" href="{{ '/mit-18-s096/' | relative_url }}"><span>MIT 18.S096　矩阵微积分</span></a>{% endif %}
   </div>
   <div class="plot" aria-label="曲面上的相关知识点" role="group">
     <img class="surface" src="{{ '/assets/surface.svg' | relative_url }}" width="480" height="300" alt="">
     <a class="pin peak" href="{{ '/concepts/' | relative_url }}#Hessian">Hessian</a>
     <a class="pin slope" href="{{ '/concepts/' | relative_url }}#梯度">梯度</a>
+    <canvas class="surface" width="480" height="300" aria-hidden="true" hidden></canvas>
+    <button class="motion" type="button" hidden></button>
   </div>
+  <script defer src="{{ '/assets/surface.js' | relative_url }}?v=3"></script>
 </section>
 <section class="index" aria-label="笔记索引">
   <div class="index-line">
-    <h2>全部笔记 <span>{{ site.posts.size }}</span></h2>
+    <h2>全部笔记 <span>{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span></h2>
     <label class="query" hidden>
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
       <input type="search" autocomplete="off" aria-label="搜索标题、分类或标签" placeholder="搜索笔记">
@@ -29,9 +32,9 @@ layout: default
   {% for note in listed %}
     <article class="listing">
       <a class="row" href="{{ note.url | relative_url }}" data-keywords="{{ note.tags | join: ' ' | escape }} {{ note.categories | join: ' ' | escape }} {{ note.keywords | escape }} {{ note.date | date: '%Y.%m.%d' }} {{ note.description | escape }} {% if note.series == 'mit-18-s096' %} MIT 18.S096 18s096 {{ note.topic | escape }}{% endif %}">
-        {% if note.series == 'mit-18-s096' %}<span class="lecture-id">第 {{ note.number }} 讲</span>{% else %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
+        {% if note.series == 'mit-18-s096' %}<span class="lecture-id"><b>{{ note.number }}</b><small lang="en">LEC</small></span>{% else %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
         <h3>{{ note.title | escape }}</h3>
-        <span class="arrow" aria-hidden="true">↗</span>
+        <svg class="arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg>
       </a>
       <div class="tags">
         {% for tag in note.tags limit: 2 %}<a href="{{ '/concepts/' | relative_url }}#{{ tag | url_encode | replace: '+', '%20' }}">#{{ tag | escape }}</a>{% endfor %}
