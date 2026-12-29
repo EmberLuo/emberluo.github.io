@@ -1,0 +1,27 @@
+{%- comment -%}Follow the series order, or chronological order within the same category.{%- endcomment -%}
+{%- assign previous = nil -%}
+{%- assign following = nil -%}
+{%- assign found = false -%}
+{%- unless page.series -%}{%- assign parts = site.posts | reverse -%}{%- endunless -%}
+{%- for other in parts -%}
+  {%- if other.url == page.url -%}
+    {%- assign found = true -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- unless page.series -%}
+    {%- if other.series -%}{%- continue -%}{%- endif -%}
+    {%- capture other_category -%}{% include category.html post=other %}{%- endcapture -%}
+    {%- if other_category != category -%}{%- continue -%}{%- endif -%}
+  {%- endunless -%}
+  {%- if found -%}
+    {%- assign following = other -%}
+    {%- break -%}
+  {%- endif -%}
+  {%- assign previous = other -%}
+{%- endfor -%}
+{% if previous or following %}
+<nav class="neighbors" aria-label="相邻文章">
+  {% if previous %}<a rel="prev" href="{{ previous.url | relative_url }}">← {% if page.lecture %}上一讲 · {% endif %}{{ previous.topic | default: previous.title | default: previous.slug | escape }}</a>{% endif %}
+  {% if following %}<a rel="next" href="{{ following.url | relative_url }}">{% if page.lecture %}下一讲 · {% endif %}{{ following.topic | default: following.title | default: following.slug | escape }} →</a>{% endif %}
+</nav>
+{% endif %}

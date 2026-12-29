@@ -1,45 +1,23 @@
 ---
-layout: default
+layout: article
+styles: [article, mit]
+scripts: [network, article, mit, quiz]
 ---
 {% assign course = site.data.mit %}
-{% assign lectures = site.posts | where: "series", page.series | sort: "lecture" %}
 {% assign n = page.lecture | minus: 1 %}
-{% assign last = n | minus: 1 %}
-{% assign after = n | plus: 1 %}
 {% assign source = course.lessons[n] %}
-<div class="paper">
-{% include outline.html %}
-<article class="reading lesson">
-  <div class="trail">
-    <a href="{{ '/mit-18-s096/' | relative_url }}">← MIT 18.S096　课程目录</a>
-    <span>LECTURE　{{ page.number }} / 08</span>
-  </div>
-  <h1>{{ page.title | escape }}</h1>
-  {% include tags.html %}
-  <section class="materials" aria-label="MIT 原课资料">
-    <div><strong>原讲义</strong><div class="chapters">
-      {% for ch in source.chapters %}<a href="{{ ch.url }}">{{ ch.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
-      {% if source.extra %}<a href="{{ source.extra.url }}">{{ source.extra.label }}&nbsp;{% include arrow.html %}</a>{% endif %}
-    </div></div>
-    <div><strong>视频</strong><div class="chapters">
-      {% for clip in source.videos %}<a href="{{ clip.url }}">{{ forloop.index }}. {{ clip.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
-    </div></div>
-    <details class="book" hidden>
-      <summary>在本页对照原讲义 · 合订本第 {{ source.start }} 页起</summary>
-      <a href="{{ course.book }}#page={{ source.start }}" target="_blank" rel="noopener">在新标签页阅读&nbsp;{% include arrow.html %}</a>
-    </details>
-  </section>
-  <div class="prose">{{ content }}</div>
-  {% include quiz.html number=page.lecture url=page.url %}
-  {% include backlinks.html %}
-  <div class="review-bar">
-    <a href="{{ '/mit-18-s096/' | relative_url }}">八讲目录与参考资料</a>
-  </div>
-  <nav class="neighbors" aria-label="课程顺序">
-    {% if n > 0 %}<a rel="prev" href="{{ lectures[last].url | relative_url }}">← 上一讲 · {{ lectures[last].topic }}</a>{% endif %}
-    {% if after < lectures.size %}<a rel="next" href="{{ lectures[after].url | relative_url }}">下一讲 · {{ lectures[after].topic }} →</a>{% endif %}
-  </nav>
-</article>
-</div>
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},options:{enableMenu:false}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<section class="materials" aria-label="MIT 原课资料">
+  <div><strong>原讲义</strong><div class="chapters">
+    {% for ch in source.chapters %}<a href="{{ ch.url }}">{{ ch.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
+    {% if source.extra %}<a href="{{ source.extra.url }}">{{ source.extra.label }}&nbsp;{% include arrow.html %}</a>{% endif %}
+  </div></div>
+  <div><strong>视频</strong><div class="chapters">
+    {% for clip in source.videos %}<a href="{{ clip.url }}">{{ forloop.index }}. {{ clip.label }}&nbsp;{% include arrow.html %}</a>{% endfor %}
+  </div></div>
+  <details class="book" hidden>
+    <summary>在本页对照原讲义 · 合订本第 {{ source.start }} 页起</summary>
+    <a href="{{ course.book }}#page={{ source.start }}" target="_blank" rel="noopener">在新标签页阅读&nbsp;{% include arrow.html %}</a>
+  </details>
+</section>
+<div class="prose">{{ content }}</div>
+{% include quiz.html number=page.lecture url=page.url %}

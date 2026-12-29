@@ -1,0 +1,38 @@
+---
+layout: default
+styles: [article]
+scripts: [network, article]
+---
+{% capture category %}{% include category.html post=page %}{% endcapture %}
+{% if page.series %}
+  {% assign series = site.pages | where: 'series', page.series | first %}
+  {% assign parts = site.posts | where: 'series', page.series | sort: 'lecture' %}
+{% endif %}
+<div class="paper">
+  {% include outline.html %}
+  <article class="reading{% if page.lecture %} lesson{% endif %}">
+    {% if series %}
+      <div class="trail">
+        <a href="{{ series.url | relative_url }}">← {{ series.short_title | default: series.title | escape }}　目录</a>
+        {% if page.lecture %}<span>LECTURE　{{ page.number }} / {% if parts.size < 10 %}0{% endif %}{{ parts.size }}</span>{% endif %}
+      </div>
+    {% else %}
+      <a href="{{ '/' | relative_url }}?category={{ category | url_encode }}#articles" class="back">← {{ category | escape }}</a>
+    {% endif %}
+    <h1>{{ page.title | default: page.slug | escape }}</h1>
+    {% unless page.lecture %}
+      <div class="meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        {% for name in page.categories %}{% unless name == category %}<span>{{ name | escape }}</span>{% endunless %}{% endfor %}
+      </div>
+    {% endunless %}
+    {% include tags.html %}
+    {{ content }}
+    {% include backlinks.html %}
+    {% include neighbors.html %}
+  </article>
+</div>
+{% if page.math or content contains '\(' or content contains '\[' or content contains '$' %}
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{enableMenu:false}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+{% endif %}

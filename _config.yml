@@ -1,6 +1,6 @@
-title: "AI 学习笔记"
+title: "EmberLuo 的博客"
 author: "EmberLuo"
-description: "机器学习中的数学推导、代码与实验记录。"
+description: "这里大多是学习笔记，偶尔也写写项目和生活。"
 url: "https://emberluo.github.io"
 baseurl: ""
 lang: "zh-CN"
@@ -18,8 +18,11 @@ defaults:
       type: posts
     values:
       layout: note
+      # Preserve filename case via the slug fallback in templates.
+      title: ""
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - vendor
+  - tests

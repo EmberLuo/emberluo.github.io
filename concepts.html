@@ -2,7 +2,10 @@
 layout: default
 permalink: /concepts/
 title: 知识点
-description: 按知识点查找笔记，查看相关概念和引用它们的段落。
+description: 按知识点查找文章，查看相关概念和引用它们的段落。
+scripts: [network, concepts]
+styles: [concepts]
+featured: 雅可比矩阵
 ---
 {% assign tags = site.tags | sort %}
 <section class="atlas">
@@ -10,14 +13,10 @@ description: 按知识点查找笔记，查看相关概念和引用它们的段�
     <h1>知识点</h1>
     <span class="plate" lang="en">CONCEPT INDEX</span>
   </header>
-  <div class="catalog" hidden>
+  <div class="catalog" data-featured="{{ page.featured | escape }}" hidden>
     <details class="picker" open>
       <summary>全部知识点 <span data-total></span></summary>
-      <label class="lookup">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5.5 5.5"/></svg>
-        <input type="search" autocomplete="off" aria-label="搜索知识点" placeholder="中英文搜索">
-        <kbd>/</kbd>
-      </label>
+      {% include search.html class="lookup" label="搜索知识点" placeholder="中英文搜索" %}
       <nav id="terms" class="options" aria-label="选择知识点"></nav>
       <p hidden role="status">没有匹配的知识点。</p>
     </details>
@@ -41,7 +40,7 @@ description: 按知识点查找笔记，查看相关概念和引用它们的段�
       <h2>{{ pair[0] | escape }}</h2>
       {% assign definition = site.data.concepts[pair[0]] %}
       <p>{{ definition.text | escape }}</p>
-      {% for post in pair[1] %}<a href="{{ post.url | relative_url }}">{{ post.title | escape }} →</a>{% endfor %}
+      {% for post in pair[1] %}<a href="{{ post.url | relative_url }}">{{ post.title | default: post.slug | escape }} →</a>{% endfor %}
     </section>
     {% endfor %}
   </div>

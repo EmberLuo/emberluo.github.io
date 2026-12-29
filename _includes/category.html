@@ -1,0 +1,1 @@
+{{- include.post.path | remove_first: '_posts/' | split: '/' | pop | first | default: include.post.categories.first | default: '独立文章' -}}

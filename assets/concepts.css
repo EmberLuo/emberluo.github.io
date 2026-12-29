@@ -1,0 +1,71 @@
+/* Concept browser */
+.atlas { margin:48px 0 90px }
+.atlas-title { display:flex;align-items:baseline;gap:20px;margin:0 0 38px }
+.atlas-title h1 { font-size:clamp(36px,4.8vw,54px);line-height:1.28;letter-spacing:-.04em }
+.catalog { display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(50px,7vw,90px);align-items:start;scroll-margin-top:24px }
+.catalog .picker { position:sticky;top:calc(var(--header-height,0px) + 16px) }
+.lookup { padding:12px 6px;border-bottom:1px solid var(--g6) }
+.lookup input { flex:1 }
+.lookup:focus-within { border-color:var(--g0) }
+#terms { max-height:clamp(260px,64vh,720px);position:relative;margin-top:7px }
+.focus { outline:none }
+.definition h2 { font-size:32px;line-height:1.2;letter-spacing:-.03em }
+.definition [lang] { font:14px/1.5 var(--ui);color:var(--g3);margin-top:6px }
+.definition .meaning { line-height:1.8;margin-top:17px;max-width:40em }
+.focus .index-line { margin-top:33px }
+.focus .index-line h2 { font-size:18px }
+
+.connections { margin-top:24px }
+.diagram { position:relative;isolation:isolate;background-image:radial-gradient(circle,var(--g6) .8px,transparent 1px);background-position:center;background-size:16px 16px;height:226px;border:1px solid var(--g7) }
+.diagram svg { width:100%;height:100%;position:absolute;inset:0;z-index:-1 }
+.diagram path { fill:none;stroke:var(--g3);stroke-width:1px;vector-effect:non-scaling-stroke;transition:stroke-width .16s var(--snap),stroke .16s var(--snap) }
+.diagram path.traced { stroke:var(--g0);stroke-width:2px }
+.diagram :is(strong,a) { position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:31%;text-align:center;line-height:1.35;font-size:15px;padding:8px 14px;word-break:normal;text-wrap:balance }
+.diagram strong { top:50%;left:50%;background:var(--g0);color:var(--g8);padding:12px 18px;font-size:16px }
+.diagram a { display:flex;align-items:center;gap:9px;background:var(--g8);border:1px solid var(--g5) }
+.diagram a::before { content:'';flex:none;width:6px;height:6px;background:var(--g0) }
+.diagram a:is(:hover,:focus-visible) { border-color:var(--g0);background:var(--g7) }
+.extra:not(:empty) { margin-top:12px }
+.extra a { text-decoration:underline }
+.fallback section { margin-block:38px }
+.fallback a { display:block;font-size:15px;margin-top:10px;text-decoration:underline }
+
+@media(max-width:1020px) {
+  .catalog { grid-template-columns:190px minmax(0,1fr);gap:40px }
+  .diagram :is(a,strong) { font-size:14px;padding:9px 12px }
+}
+
+@media(max-width:760px) {
+  .atlas { margin:34px 0 55px }
+  .atlas-title { margin-bottom:24px }
+  .catalog { display:block }
+  .catalog .picker { position:static;margin-bottom:26px }
+  #terms { max-height:40vh }
+  .lookup input { font-size:16px }
+  .definition h2 { font-size:27px }
+  .definition .meaning { font-size:15px;margin-top:12px }
+  .diagram a::before { display:none }
+  .diagram :is(a,strong) { font-size:14px;padding:9px 7px }
+}
+
+@media(max-width:650px) {
+  .diagram { height:236px }
+  .diagram :is(a,strong) { font-size:13px;padding:10px 5px;max-width:29% }
+  .diagram strong { font-size:14px;max-width:31% }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes draw-link {
+    from { stroke-dasharray:var(--length);stroke-dashoffset:var(--length) }
+    to { stroke-dasharray:var(--length);stroke-dashoffset:0 }
+  }
+  @keyframes show-term {
+    from { opacity:0;transform:translate(-50%,-50%) scale(.95) }
+  }
+  .diagram path { animation:draw-link .32s var(--snap) var(--delay) backwards }
+  .diagram a { animation:show-term .21s var(--decel) calc(var(--delay) + .18s) backwards }
+  .diagram a:is(:hover,:focus-visible)::before { transform:rotate(45deg) scale(1.25) }
+  .focus .ref { animation:rise .28s var(--decel) backwards }
+  .focus .ref:nth-child(2) { animation-delay:45ms }
+  .focus .ref:nth-child(3) { animation-delay:90ms }
+}
