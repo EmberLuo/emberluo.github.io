@@ -8,7 +8,23 @@ scripts: [archive, surface]
   <div class="intro">
     <div class="plate" lang="en">PERSONAL BLOG</div>
     <h1 id="title">{{ page.heading | escape }}</h1>
-    <p>{{ site.description | escape }}</p>
+    <div class="principles" role="region" aria-roledescription="轮播" aria-label="思考原则">
+      <ol class="principles-list" aria-live="off">
+        <li data-active><strong>保持独立思考。</strong> 遇到问题，先尝试自己构思解决方案，再查阅资料、请教别人或询问 AI。</li>
+        <li><strong>培养抽象与联想能力。</strong> 经常思考问题的本质、它与已知问题的相似之处，以及其他领域的方法能否迁移过来。</li>
+        <li><strong>养成先预测、后验证的习惯。</strong> 动手之前估计结果，实验之后分析偏差，在一次次修正中培养直觉。</li>
+        <li><strong>坚持系统学习，也坚持自由探索。</strong> 认真学习前人的理论，同时允许自己尝试那些幼稚、奇怪、看似没有实用价值的想法。</li>
+        <li><strong>主动创造一些限制。</strong> 尝试用更少的资源、更简单的结构、更基础的工具解决问题，锻炼创造力。</li>
+        <li><strong>记录自己的思考过程。</strong> 尤其是灵感、猜想、错误判断，以及后来改变自己认知的原因。</li>
+        <li><strong>保护自己的好奇心和精神状态。</strong> 保证睡眠、运动，给自己留出散步、发呆、玩耍和漫无目的地思考的时间。</li>
+      </ol>
+      <div class="principles-controls" hidden>
+        <span class="principles-index" aria-hidden="true">01 / 07</span>
+        <button type="button" data-prev aria-label="上一条" title="上一条">‹</button>
+        <button type="button" data-next aria-label="下一条" title="下一条">›</button>
+        <button type="button" data-toggle data-paused="false" aria-label="暂停轮播" title="暂停轮播">暂停</button>
+      </div>
+    </div>
     <a class="browse-link" href="#articles"><span>浏览文章</span></a>
   </div>
   <div class="plot" aria-label="曲面上的相关知识点" role="group">

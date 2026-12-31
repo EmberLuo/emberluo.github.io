@@ -133,7 +133,10 @@ kbd { background:var(--g1);color:var(--g8);padding:4px 8px;border-radius:2px;fon
 .prose a:hover,.bio a:hover { color:var(--g0);text-decoration-color:currentColor;text-decoration-style:solid }
 .bio { margin-top:clamp(80px,15vh,170px) }
 .bio p { max-width:35em }
-.bio p:last-child { margin-top:2.5em;font-size:14px }
+.bio blockquote { margin:1.6em 0;padding-left:16px;border-left:2px solid var(--g5);max-width:35em }
+.bio blockquote p { margin:0;color:var(--g3);text-wrap:balance }
+.bio blockquote p + p { margin-top:.6em }
+.bio > p:last-child { margin-top:2.5em;font-size:14px }
 
 @media(max-width:1020px) {
   .wrap { width:calc(100% - 72px) }

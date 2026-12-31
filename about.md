@@ -6,6 +6,10 @@ permalink: /about/
 <article class="reading bio" markdown="1">
 # 关于
 
+> 道虽迩，不行不致，事虽小，不为不成。
+>
+> 人皆知有用之用，而莫知无用之用也。
+
 你好，我是 **{{ site.author }}**。
 
 这个博客主要放我的学习笔记，也会有项目记录和随笔。

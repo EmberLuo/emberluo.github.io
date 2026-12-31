@@ -141,3 +141,79 @@
     }
   })
 })()
+
+;(() => {
+  const root = document.querySelector('.principles')
+  if (!root) return
+  const list = root.querySelector('.principles-list')
+  const items = root.querySelectorAll('li')
+  const controls = root.querySelector('.principles-controls')
+  const counter = root.querySelector('.principles-index')
+  const prev = root.querySelector('[data-prev]')
+  const next = root.querySelector('[data-next]')
+  const toggle = root.querySelector('[data-toggle]')
+  if (!list || items.length < 2 || !controls || !counter || !prev || !next || !toggle) return
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const interval = 6500
+  const pad = n => String(n).padStart(2, '0')
+  let index = 0, timer, visible = true, paused = reduced.matches
+  let hovering = false, focused = false, ignoreAutoPause = false
+
+  function show(position, manual = false) {
+    index = (position + items.length) % items.length
+    if (manual) list.setAttribute('aria-live', 'polite')
+    items.forEach((item, i) => {
+      item.toggleAttribute('data-active', i === index)
+      if (i === index) item.removeAttribute('aria-hidden')
+      else item.setAttribute('aria-hidden', 'true')
+    })
+    counter.textContent = pad(index + 1) + ' / ' + pad(items.length)
+    if (manual) sync()
+  }
+  function sync() {
+    clearInterval(timer)
+    toggle.dataset.paused = String(paused)
+    toggle.textContent = paused ? '播放' : '暂停'
+    toggle.title = paused ? '继续轮播' : '暂停轮播'
+    toggle.setAttribute('aria-label', toggle.title)
+    if (!hovering && !focused) ignoreAutoPause = false
+    const playing = !paused && (ignoreAutoPause || (!hovering && !focused)) && visible && !document.hidden
+    list.setAttribute('aria-live', playing ? 'off' : 'polite')
+    if (playing) timer = setInterval(() => show(index + 1), interval)
+  }
+  prev.onclick = () => show(index - 1, true)
+  next.onclick = () => show(index + 1, true)
+  toggle.onclick = () => {
+    paused = !paused
+    // Explicit play takes priority until the reader leaves the controls.
+    ignoreAutoPause = !paused
+    sync()
+  }
+  root.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    show(index + (event.key === 'ArrowLeft' ? -1 : 1), true)
+  })
+  root.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; sync() }
+  })
+  root.addEventListener('pointerleave', () => { hovering = false; sync() })
+  root.addEventListener('focusin', () => { focused = true; sync() })
+  root.addEventListener('focusout', event => {
+    if (!root.contains(event.relatedTarget)) { focused = false; sync() }
+  })
+  document.addEventListener('visibilitychange', sync)
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    }).observe(root)
+  }
+  reduced.addEventListener('change', () => { paused = reduced.matches; sync() })
+  root.dataset.enhanced = 'true'
+  controls.hidden = false
+  show(0)
+  sync()
+})()

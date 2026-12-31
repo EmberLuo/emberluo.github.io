@@ -72,6 +72,37 @@ def check_theme(page, color, override=None):
     assert page.evaluate('getComputedStyle(document.documentElement).colorScheme') == color
 
 
+def check_principles(page, width):
+    root = page.locator('.principles[data-enhanced="true"]')
+    assert root.locator('.principles-controls').is_visible()
+    toggle = root.locator('[data-toggle]')
+    assert toggle.get_attribute('data-paused') == 'true'
+    current = root.locator('li[data-active] strong')
+    headings = ['保持独立思考。', '培养抽象与联想能力。', '养成先预测、后验证的习惯。',
+                '坚持系统学习，也坚持自由探索。', '主动创造一些限制。', '记录自己的思考过程。',
+                '保护自己的好奇心和精神状态。']
+    page.evaluate('document.fonts.ready')
+    browse = page.locator('.browse-link')
+    top = browse.bounding_box()['y']
+    for i, heading in enumerate(headings, 1):
+        assert current.inner_text() == heading
+        assert root.locator('.principles-index').inner_text() == f'{i:02} / 07'
+        assert root.locator('li:visible').count() == 1
+        assert abs(browse.bounding_box()['y'] - top) <= 1
+        root.locator('[data-next]').click()
+    assert current.inner_text() == headings[0]
+    root.locator('[data-prev]').click()
+    assert current.inner_text() == headings[-1]
+    page.keyboard.press('ArrowRight')
+    assert current.inner_text() == headings[0]
+    toggle.click()
+    assert toggle.get_attribute('data-paused') == 'false'
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    if width > 650:
+        box = root.bounding_box()
+        assert box['x'] + box['width'] < page.locator('.plot').bounding_box()['x']
+
+
 def check(browser, site, width):
     errors = []
     math_requests = []
@@ -107,6 +138,8 @@ def check(browser, site, width):
         route.fulfill(path=target)
 
     page.route('**/*', serve)
+    page.goto(ORIGIN + '/')
+    check_principles(page, width)
     page.goto(ORIGIN + '/?course=随笔#courses')
     check_theme(page, 'dark')
     page.emulate_media(color_scheme='light')
@@ -222,11 +255,47 @@ def check(browser, site, width):
         links = page.locator('nav.booklinks a').evaluate_all('(a) => a.map(x=>x.pathname)')
         assert links == [f'/{order[i-1]}/', f'/{order[i+1]}/']
     page.goto(ORIGIN + '/about/')
+    quotes = page.locator('.bio blockquote p')
+    assert quotes.all_inner_texts() == [
+        '道虽迩，不行不致，事虽小，不为不成。', '人皆知有用之用，而莫知无用之用也。']
+    assert page.get_by_text('你好，我是 EmberLuo。').is_visible()
+    for label in ('雅可比矩阵', '查看全部文章 →'):
+        assert page.get_by_role('link', name=label).is_visible()
+    size = 'p => getComputedStyle(p).fontSize'
+    assert quotes.first.evaluate(size) == page.locator('.bio > p').first.evaluate(size)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+    plain = browser.new_page(viewport={'width': width, 'height': 820}, java_script_enabled=False)
+    plain.route('**/*', serve)
+    plain.goto(ORIGIN + '/')
+    assert plain.locator('.principles-list li:visible').count() == 7
+    assert not plain.locator('.principles-controls').is_visible()
+    assert plain.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    plain.close()
+
     light = browser.new_page(color_scheme='light')
+    light.clock.install()
     light.route('**/*', serve)
     light.on('pageerror', lambda error: errors.append(str(error)))
     light.goto(ORIGIN + '/')
     check_theme(light, 'light')
+    toggle = light.locator('.principles [data-toggle]')
+    counter = light.locator('.principles-index')
+    assert toggle.get_attribute('data-paused') == 'false'
+    light.wait_for_function("document.querySelector('.principles-list').getAttribute('aria-live') === 'off'")
+    light.clock.fast_forward(6600)
+    assert counter.inner_text() == '02 / 07'
+    toggle.hover()
+    light.clock.fast_forward(6600)
+    assert counter.inner_text() == '02 / 07'
+    toggle.click()
+    assert toggle.get_attribute('data-paused') == 'true'
+    light.clock.fast_forward(6600)
+    assert counter.inner_text() == '02 / 07'
+    toggle.click()
+    assert toggle.get_attribute('data-paused') == 'false'
+    light.clock.fast_forward(6600)
+    assert counter.inner_text() == '03 / 07'
     light.close()
     assert not errors, errors
     page.close()
