@@ -99,14 +99,14 @@ def check(browser, site, width):
         page.locator('.toc-sheet li a').first.click()
         assert not page.locator('.toc-sheet').is_visible()
     page.goto(ORIGIN + '/')
-    order = ['mit-18-s096', 'cs229', 'zero-to-hero', 'cs336']
+    order = ['mit-18-s096', 'cs229', 'cs189', 'zero-to-hero', 'cs336']
     assert page.locator('.route a').evaluate_all('(a) => a.map(x=>x.pathname)') == [f'/{k}/' for k in order]
     assert page.locator('.series').evaluate_all('(a) => a.map(x=>x.dataset.series)') == order
     page.fill('.query input', 'cs229')
     assert rows.count() == 22
     assert '补充' in rows.last.inner_text()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    for key, count in [('cs229', 22), ('zero-to-hero', 8), ('cs336', 19)]:
+    for key, count in [('cs229', 22), ('cs189', 26), ('zero-to-hero', 8), ('cs336', 19)]:
         page.goto(ORIGIN + f'/{key}/')
         assert page.locator('.syllabus li').count() == count
         page.locator('.entry h3 a').first.click()
@@ -120,6 +120,16 @@ def check(browser, site, width):
     assert page.locator('.prose a[href="/zero-to-hero/08/"]').count() == 1
     page.goto(ORIGIN + '/zero-to-hero/08/')
     assert page.locator('#backlinks a[href="/cs336/01/"]').count() == 1
+    for i in (23, 26):
+        page.goto(ORIGIN + f'/cs189/{i}/')
+        assert page.locator('.materials a').is_visible()
+        page.click('.answer summary')
+        assert page.locator('.answer p').is_visible()
+    assert page.locator('a[rel=next]').count() == 0
+    for i in (1, 2, 3):
+        page.goto(ORIGIN + f'/{order[i]}/')
+        links = page.locator('nav.booklinks a').evaluate_all('(a) => a.map(x=>x.pathname)')
+        assert links == [f'/{order[i-1]}/', f'/{order[i+1]}/']
     page.goto(ORIGIN + '/about/')
     assert not errors, errors
     page.close()

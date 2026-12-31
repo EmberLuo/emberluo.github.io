@@ -27,6 +27,11 @@ defaults:
     values:
       series: cs229
   - scope:
+      path: _posts/UC Berkeley CS189
+      type: posts
+    values:
+      series: cs189
+  - scope:
       path: _posts/Karpathy Zero to Hero
       type: posts
     values:

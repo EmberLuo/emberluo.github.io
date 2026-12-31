@@ -17,6 +17,15 @@
   url: /cs229/
   source: https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
 - order: 3
+  series: cs189
+  short_title: UC Berkeley CS189
+  title: 机器学习导论
+  term: Fall 2025
+  en_title: Introduction to Machine Learning · CS189/289A
+  role: 从数据处理和模型评估开始，复习回归与聚类，再学卷积网络、Transformer 和扩散模型。第 23 讲客座讲座和第 26 讲研究圆桌配的是延伸练习。
+  url: /cs189/
+  source: https://eecs189.org/fa25/
+- order: 4
   series: zero-to-hero
   short_title: Zero to Hero
   title: 手写神经网络
@@ -25,7 +34,7 @@
   role: 先写一个标量自动微分引擎，再用字符模型逐步实现 GPT 和分词器。
   url: /zero-to-hero/
   source: https://karpathy.ai/zero-to-hero.html
-- order: 4
+- order: 5
   series: cs336
   short_title: Stanford CS336
   title: 从零训练语言模型
