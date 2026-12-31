@@ -77,7 +77,7 @@ img.surface { filter:invert(1) }
 .lecture-id b { font-size:24px;color:var(--g2);font-weight:600;letter-spacing:-.03em }
 .lecture-id small { font-size:10px;letter-spacing:.13em;font-weight:700;order:-1 }
 .row h3 { font-size:20px;line-height:1.45;letter-spacing:-.018em;font-weight:600;transition:transform .25s var(--decel) }
-.row:hover h4 { transform:translateX(6px) }
+.row:is(:hover,:focus-visible) h3 { transform:translateX(6px) }
 .row .arrow { color:var(--g3);transition:transform .24s var(--decel),color .24s var(--decel) }
 .row:hover .arrow { transform:translateX(4px);color:var(--g0) }
 

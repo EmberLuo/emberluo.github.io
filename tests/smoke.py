@@ -1,5 +1,6 @@
 """Build an isolated copy and exercise the blog without fetching remote resources."""
 
+import re
 from pathlib import Path
 from shutil import copytree, ignore_patterns
 from subprocess import run
@@ -10,6 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://blog.test'
+PRICE = '预算 $100 到 $200，区间 $50-$80，执行 $ git status 与 $HOME/$USER，echo $USER@$HOST 和 $HOST-$USER'
 
 
 def build(tmp):
@@ -24,6 +26,16 @@ def build(tmp):
         '2021-04-01-孤立文章.md': '一段没有标题、标签或链接的短文。',
         '随笔/2021-04-02-同名.md': '## 片段\n\n[[试写]]',
         '项目/2021-04-03-同名.md': '另一篇同名文章。',
+        '语法/2021-04-05-金额.md': (
+            PRICE + '，行内代码 `$a+b$`。\n\n'
+            '预算 $100，见 [[试写]] 和 ==重点== #预算，另加 $200。\n\n'
+            '```\n$z$ 和 $$x$$\n```'
+        ),
+        '语法/2021-04-06-混排.md': (
+            '预算 $100，满足 $x > 0$ 且 $f(x) = x^2$；另见 $HOME 和 $a + b$。\n\n'
+            '费用$50。$x^2$，费用$50。$\\alpha$，当$x$为正，$\\text{损失} = 0$。\n\n'
+            '行内 $$x_i^2$$。\n\n$$\ny = 2x\n$$'
+        ),
         '随笔/子目录/2021-04-04-试写.md': (
             '---\ntitle: 试写\naliases: [样稿]\n---\n'
             '[[同名#片段|同类]]，[[项目/2021-04-03-同名|跨类]]。\n\n'
@@ -40,17 +52,38 @@ def build(tmp):
     site = source / '_site'
     assert not (site / 'tests').exists()
     assert not (site / 'feed.xml').exists()
+    version = re.search(r'^asset_version: "([^"]+)"', (source / '_config.yml').read_text(), re.M)[1]
+    article = (site / 'mit-18-s096/01/index.html').read_text()
+    for asset in ('main.css', 'main.js', 'article.js'):
+        assert f'/assets/{asset}?v={version}"' in article
+    assert re.search(r'/assets/network\.js\?v=([^" ]+)', article)[1] != version
     return site
 
 
 def check(browser, site, width):
     errors = []
-    page = browser.new_page(viewport={'width': width, 'height': 820}, reduced_motion='reduce')
+    math_requests = []
+    page = browser.new_page(viewport={'width': width, 'height': 820}, reduced_motion='reduce',
+                            color_scheme='dark')
     page.set_default_timeout(5000)
     page.on('pageerror', lambda error: errors.append(str(error)))
 
     def serve(route):
         url = urlsplit(route.request.url)
+        if 'katex' in url.path or 'mathjax' in url.path:
+            math_requests.append(url.path)
+            # Record render inputs without a network dependency.
+            headers = {'Access-Control-Allow-Origin': '*'}
+            if url.path.endswith('/katex.min.css'):
+                return route.fulfill(body='', content_type='text/css', headers=headers)
+            if url.path.endswith('/katex.min.js'):
+                return route.fulfill(content_type='text/javascript', headers=headers, body='''
+                    window.formulas = []
+                    window.katex = {render(tex, el, opts) {
+                        formulas.push([tex, opts.displayMode])
+                        el.textContent = tex
+                    }}
+                ''')
         if url.hostname != 'blog.test':
             return route.abort()
         target = (site / unquote(url.path).lstrip('/')).resolve()
@@ -63,8 +96,19 @@ def check(browser, site, width):
 
     page.route('**/*', serve)
     page.goto(ORIGIN + '/?course=随笔#courses')
+    assert page.locator('html').get_attribute('data-theme') == 'light'
+    page.click('[data-theme-switch]')
+    page.reload()
+    assert page.locator('html').get_attribute('data-theme') == 'dark'
+    assert page.locator('[data-theme-switch]').get_attribute('aria-pressed') == 'true'
     rows = page.locator('.listing:visible .row')
     assert '试写' in rows.first.inner_text()
+    rows.first.hover()
+    assert rows.first.locator('h3').evaluate('h => getComputedStyle(h).transform') != 'none'
+    href = rows.first.evaluate('a => a.href')
+    page.wait_for_function('url => [...document.querySelectorAll("link[rel=prefetch]")].some(l => l.href === url)', arg=href)
+    rows.first.focus()
+    assert page.locator('link[rel=prefetch]').evaluate_all('(ls, u) => ls.filter(l => l.href === u).length', href) == 1
     page.fill('.query input', '样稿')
     assert rows.count() == 1
     rows.first.click()
@@ -73,7 +117,8 @@ def check(browser, site, width):
     assert '项目/2021-04-03-同名/' in unquote(page.get_by_text('跨类', exact=True).first.get_attribute('href'))
     assert page.locator('.prose mark').inner_text() == '重点'
     assert page.locator('.prose code').inner_text() == '[[原样]]'
-    assert page.locator('#backlinks .ref').count() == 1
+    assert page.locator('#backlinks .ref').count() == 2
+    assert sorted(page.locator('#backlinks strong').all_inner_texts()) == ['片段', '金额']
     assert not page.locator('.open-toc').count()
     assert page.locator('.prose img').get_attribute('width') == '360'
     page.get_by_text('相对路径', exact=True).click()
@@ -90,8 +135,28 @@ def check(browser, site, width):
     page.goto(ORIGIN + '/notes/2021-04-01-孤立文章/')
     assert not page.locator('.rail').is_visible()
     assert page.locator('.prose').is_visible()
+    page.goto(ORIGIN + '/notes/语法/2021-04-05-金额/')
+    assert not math_requests, math_requests
+    assert PRICE in page.locator('.prose').inner_text()
+    assert page.locator('.prose code').first.inner_text() == '$a+b$'
+    assert '$z$ 和 $$x$$' in page.locator('.prose pre').inner_text()
+    assert page.locator('.prose mark').inner_text() == '重点'
+    assert page.locator('.prose a').all_inner_texts() == ['试写', '#预算']
+    page.goto(ORIGIN + '/notes/语法/2021-04-06-混排/')
+    page.wait_for_function('() => window.formulas?.length === 9')
+    assert len(math_requests) == 2, math_requests
+    assert page.evaluate('window.formulas') == [
+        ['x > 0', False], ['f(x) = x^2', False], ['a + b', False],
+        ['x^2', False], [r'\alpha', False], ['x', False], [r'\text{损失} = 0', False],
+        ['x_i^2', False], ['y = 2x', True]]
+    prose = page.locator('.prose').inner_text()
+    assert '$100' in prose and '$HOME' in prose and prose.count('$50') == 2
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.goto(ORIGIN + '/concepts/#雅可比矩阵')
     assert page.locator('.diagram a').count() > 0
+    page.goto(ORIGIN + '/mit-18-s096/')
+    assert page.locator('.back').get_attribute('href') == '/#path'
+    assert page.locator('nav.booklinks a').get_attribute('href') == '/cs229/'
     page.goto(ORIGIN + '/mit-18-s096/01/')
     assert page.locator('.quiz').is_visible()
     if width < 900:
@@ -126,6 +191,8 @@ def check(browser, site, width):
         page.click('.answer summary')
         assert page.locator('.answer p').is_visible()
     assert page.locator('a[rel=next]').count() == 0
+    page.goto(ORIGIN + '/cs336/')
+    assert page.locator('nav.booklinks a').get_attribute('href') == '/zero-to-hero/'
     for i in (1, 2, 3):
         page.goto(ORIGIN + f'/{order[i]}/')
         links = page.locator('nav.booklinks a').evaluate_all('(a) => a.map(x=>x.pathname)')

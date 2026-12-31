@@ -1,5 +1,47 @@
 (() => {
-  const {article:note, base, node, link, current, fragment, references, wikify} = blogIndex
+  const {article:note, base, node, link, current, fragment, references, wikify, scanMath} = blogIndex
+
+  async function renderMath(body) {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
+    const jobs = []
+    while (walker.nextNode()) {
+      const text = walker.currentNode
+      if (text.parentElement.closest('pre,code,kbd,samp,script,style,textarea,.katex,.math')) continue
+      const formulas = scanMath(text.data)
+      if (formulas.length) jobs.push({text, formulas})
+    }
+    if (!jobs.length) return
+
+    const baseURL = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.'
+    function load(tag, attrs) {
+      return new Promise((resolve, reject) => {
+        const el = node(tag)
+        Object.assign(el, {crossOrigin:'anonymous', onload:resolve, onerror:reject}, attrs)
+        document.head.append(el)
+      })
+    }
+    try {
+      await Promise.all([
+        load('link', {rel:'stylesheet', href:baseURL + 'css'}),
+        load('script', {src:baseURL + 'js'})
+      ])
+    } catch {
+      return // Keep the original TeX readable if the CDN is unavailable.
+    }
+    for (const {text, formulas} of jobs) {
+      const parts = document.createDocumentFragment()
+      let offset = 0
+      for (const {start, end, tex, displayMode} of formulas) {
+        const span = node('span')
+        katex.render(tex, span, {displayMode, throwOnError:false, errorColor:'currentColor'})
+        parts.append(text.data.slice(offset, start), span)
+        offset = end
+      }
+      parts.append(text.data.slice(offset))
+      text.replaceWith(parts)
+    }
+    await document.fonts.ready
+  }
 
   function renderArticle() {
     const article = document.querySelector('.paper')
@@ -27,10 +69,11 @@
       jump.querySelector('span').textContent = note.refs.length
       jump.hidden = backlinks.hidden = false
     }
-    buildOutline(article, body, note.refs.length > 0)
+    const mathReady = article.querySelector('[data-math]') ? renderMath(body) : Promise.resolve()
+    buildOutline(article, body, note.refs.length > 0, mathReady)
   }
 
-  function buildOutline(article, body, hasRefs) {
+  function buildOutline(article, body, hasRefs, mathReady) {
     const rail = article.querySelector('.rail')
     const headings = [...body.querySelectorAll('h2[id]')]
     const toc = headings.map(heading => {
@@ -100,10 +143,10 @@
     window.addEventListener('load', () => {
       // Typesetting changes heading positions after the browser's first jump.
       const hash = location.hash
-      if (hash) Promise.resolve(window.MathJax?.startup?.promise).then(() => {
-        if (location.hash === hash) locate()
+      mathReady.then(() => {
+        if (hash && location.hash === hash) locate()
+        measure()
       })
-      measure()
     })
     measure()
   }

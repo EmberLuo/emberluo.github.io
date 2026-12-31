@@ -20,6 +20,7 @@
   --g5:#606060; --g6:#404040; --g7:#202020; --g8:#000;
 }
 * { box-sizing:border-box }
+html:not(.js) [data-theme-switch] { visibility:hidden }
 [hidden] { display:none!important }
 ::selection { background:var(--g0);color:var(--g8) }
 :focus-visible { outline:2px solid var(--g0);outline-offset:4px }

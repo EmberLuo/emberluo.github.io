@@ -2,15 +2,8 @@
 layout: default
 styles: [mit]
 ---
-{% assign courses = site.data.courses | sort: 'order' %}
+{% include course-order.html %}
 {% include parts.html id=page.series %}
-{% for c in courses %}
-  {% if c.series == page.series %}
-    {% assign course = c %}
-    {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign prev = courses[i] %}{% endunless %}
-    {% assign next = courses[forloop.index] %}
-  {% endif %}
-{% endfor %}
 <div class="course">
   <a class="back" href="{{ '/' | relative_url }}#path">← 学习顺序</a>
   <header class="course-head">
@@ -31,8 +24,5 @@ styles: [mit]
     </li>
     {% else %}<li>暂无笔记。</li>{% endfor %}
   </ol>
-  <nav class="booklinks" aria-label="相邻课程">
-    {% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.short_title }}</a>{% endif %}
-    {% if next %}<a href="{{ next.url | relative_url }}">{{ next.short_title }} →</a>{% endif %}
-  </nav>
+  {% include course-nav.html %}
 </div>

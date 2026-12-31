@@ -63,10 +63,10 @@
   .lesson .prose .shape { display:table;width:100%;table-layout:fixed;font-size:14px }
   .lesson .prose .shape :is(th,td) { white-space:normal;padding:6px 3px;line-height:1.55;text-align:center }
   .lesson .prose .shape :is(th,td):first-child { width:20% }
-  .lesson .prose mjx-container[display] { font-size:100%!important }
+  .lesson .prose .katex-display { font-size:100%!important }
 }
 @media(max-width:360px) {
-  .lesson .prose mjx-container[display] { font-size:91%!important }
+  .lesson .prose .katex-display { font-size:91%!important }
 }
 .quiz { margin-top:16px;font-size:15px }
 .lesson .quiz { margin-top:32px;border-block:1px solid var(--g6);padding:12px 0 }

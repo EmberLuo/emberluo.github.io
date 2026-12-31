@@ -10,7 +10,7 @@ scripts: [network, article]
 {% endif %}
 <div class="paper">
   {% include outline.html %}
-  <article class="reading{% if page.lecture %} lesson{% endif %}">
+  <article{% if page.math or content contains '\(' or content contains '\[' or content contains '$' %} data-math{% endif %} class="reading{% if page.lecture %} lesson{% endif %}">
     {% if series %}
       <div class="trail">
         <a href="{{ series.url | relative_url }}">← {{ series.short_title | default: series.title | escape }}　目录</a>
@@ -33,7 +33,3 @@ scripts: [network, article]
     {% include neighbors.html %}
   </article>
 </div>
-{% if page.math or content contains '\(' or content contains '\[' or content contains '$' %}
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{enableMenu:false}}</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-{% endif %}

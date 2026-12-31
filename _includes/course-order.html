@@ -1,0 +1,8 @@
+{% assign courses = site.data.courses | sort: 'order' %}
+{% for c in courses %}
+  {% if c.series == page.series %}
+    {% assign course = c %}
+    {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign prev = courses[i] %}{% endunless %}
+    {% assign next = courses[forloop.index] %}
+  {% endif %}
+{% endfor %}

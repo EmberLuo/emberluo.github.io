@@ -104,19 +104,49 @@ const blogIndex = (() => {
     const local = matches.filter(n => n.folder.split('/')[0] === category)
     return local.length === 1 ? local[0] : null
   }
+  // The index and the reader must agree about which delimiters protect wiki syntax.
+  function scanMath(text) {
+    const formulas = []
+    const starts = /\\\(|\\\[|\$\$?/g
+    const ends = {'\\(': '\\)', '\\[': '\\]', '$$': '$$'}
+    let match
+    while ((match = starts.exec(text))) {
+      const open = match[0], start = match.index, from = starts.lastIndex
+      const close = ends[open] || '$'
+      if (text[start - 1] === '\\') continue
+      let end = text.indexOf(close, from)
+      if (end < 0) continue
+      if (open === '$') {
+        if (/[A-Za-z0-9_]/.test(text[start - 1] || '') || /\s/.test(text[from])) continue
+        while (end >= 0 && text[end - 1] === '\\') end = text.indexOf('$', end + 1)
+        if (end < 0) continue
+        const body = text.slice(from, end), after = text[end + 1] || ''
+        // An invalid closing dollar can still open the next formula after a price.
+        if (/\n|\s$/.test(body) || /[A-Za-z0-9_$\\]/.test(after)) continue
+        if (/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/.test(body) && !/[\\^_=<>+*/|{}()-]/.test(body)) continue
+      }
+      starts.lastIndex = end + close.length
+      const tex = text.slice(from, end).trim()
+      if (tex) formulas.push({start, end: starts.lastIndex, tex, displayMode: open === '$$' || open === '\\['})
+    }
+    return formulas
+  }
+
   function wikify(root, source, indexing = false) {
     restoreAliases(root)
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
     const nodes = []
     while (walker.nextNode()) {
       const text = walker.currentNode
-      if (/[#=]|\[\[/.test(text.data) && !text.parentElement?.closest('pre,code,kbd,samp,a,script,style,textarea,mjx-container,.math')) nodes.push(text)
+      if (/[#=]|\[\[/.test(text.data) && !text.parentElement?.closest('pre,code,kbd,samp,a,script,style,textarea,.katex,.math')) nodes.push(text)
     }
     for (const text of nodes) {
       const parts = document.createDocumentFragment()
-      const tokens = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|(!?)\[\[([^\[\]\n|]+?)(?:\|([^\[\]\n]+))?\]\]|==([^=\n]+)==|(?:^|\s)#([\p{L}\p{N}_/-]+)/gu
+      const formulas = scanMath(text.data)
+      const tokens = /(!?)\[\[([^\[\]\n|]+?)(?:\|([^\[\]\n]+))?\]\]|==([^=\n]+)==|(?:^|\s)#([\p{L}\p{N}_/-]+)/gu
       let end = 0
       for (const match of text.data.matchAll(tokens)) {
+        if (formulas.some(f => match.index < f.end && match.index + match[0].length > f.start)) continue
         const [, embed, target, alias, highlight, tag] = match
         let element, start = match.index
         if (tag) {
@@ -192,6 +222,6 @@ const blogIndex = (() => {
     }
   }
 
-  return {base, node, link, current, fragment, decode, references, wikify, terms,
+  return {base, node, link, current, fragment, decode, references, wikify, scanMath, terms,
     article: byPath.get(path(location.pathname))}
 })()

@@ -1,0 +1,4 @@
+  <nav class="booklinks" aria-label="相邻课程">
+    {% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.short_title }}</a>{% endif %}
+    {% if next %}<a href="{{ next.url | relative_url }}">{{ next.short_title }} →</a>{% endif %}
+  </nav>

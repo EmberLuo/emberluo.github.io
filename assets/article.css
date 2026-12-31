@@ -38,9 +38,8 @@ html:has(.toc-sheet[open]) { overflow:hidden }
 .prose pre code { padding:0;background:transparent }
 .prose pre :is(.c,.c1,.cm,.cp) { color:#c0c0c0;font-style:italic }
 .prose pre :is(.k,.kn,.kd,.kw,.kt,.nf) { font-weight:bold }
-.prose mjx-container { color:var(--g0);filter:grayscale(1) }
-.prose mjx-container[display] { max-width:100%;overflow:auto;padding:.45em 0 }
-.prose mjx-container svg { display:inline-block;max-width:none }
+.prose .katex { color:var(--g0);filter:grayscale(1) }
+.prose .katex-display { max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.45em 0;margin:1em 0 }
 .neighbors { gap:32px;margin-top:55px;align-items:baseline }
 .neighbors [rel=next] { margin-left:auto;text-align:right }
 .prose mark { color:var(--g0);background:var(--g6) }
