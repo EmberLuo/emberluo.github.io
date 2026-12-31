@@ -4,7 +4,7 @@ description: "这里大多是学习笔记，偶尔也写写项目和生活。"
 url: "https://emberluo.github.io"
 baseurl: ""
 # Bump only when editing static styles or scripts.
-asset_version: "2026-12-31"
+asset_version: "2026-12-31-1"
 lang: "zh-CN"
 timezone: Asia/Shanghai
 permalink: /notes/:path/

@@ -53,11 +53,23 @@ def build(tmp):
     assert not (site / 'tests').exists()
     assert not (site / 'feed.xml').exists()
     version = re.search(r'^asset_version: "([^"]+)"', (source / '_config.yml').read_text(), re.M)[1]
+    home = (site / 'index.html').read_text()
+    assert '<meta name="color-scheme" content="light dark">' in home
+    assert f'/assets/archive.css?v={version}"' in home
     article = (site / 'mit-18-s096/01/index.html').read_text()
     for asset in ('main.css', 'main.js', 'article.js'):
         assert f'/assets/{asset}?v={version}"' in article
     assert re.search(r'/assets/network\.js\?v=([^" ]+)', article)[1] != version
     return site
+
+
+def check_theme(page, color, override=None):
+    page.wait_for_function('color => document.documentElement.dataset.theme === color', arg=color)
+    switch = page.locator('[data-theme-switch]')
+    assert switch.get_attribute('aria-pressed') == ('true' if color == 'dark' else 'false')
+    assert switch.get_attribute('aria-label') == ('切换浅色模式' if color == 'dark' else '切换深色模式')
+    assert page.evaluate("localStorage.getItem('ember-theme')") == override
+    assert page.evaluate('getComputedStyle(document.documentElement).colorScheme') == color
 
 
 def check(browser, site, width):
@@ -96,11 +108,23 @@ def check(browser, site, width):
 
     page.route('**/*', serve)
     page.goto(ORIGIN + '/?course=随笔#courses')
-    assert page.locator('html').get_attribute('data-theme') == 'light'
+    check_theme(page, 'dark')
+    page.emulate_media(color_scheme='light')
+    check_theme(page, 'light')
+    page.emulate_media(color_scheme='dark')
+    check_theme(page, 'dark')
     page.click('[data-theme-switch]')
+    check_theme(page, 'light', 'light')
     page.reload()
-    assert page.locator('html').get_attribute('data-theme') == 'dark'
-    assert page.locator('[data-theme-switch]').get_attribute('aria-pressed') == 'true'
+    check_theme(page, 'light', 'light')
+    for scheme in ('light', 'dark'):
+        page.emulate_media(color_scheme=scheme)
+        check_theme(page, 'light', 'light')
+    page.click('[data-theme-switch]')
+    check_theme(page, 'dark')
+    for scheme in ('light', 'dark'):
+        page.emulate_media(color_scheme=scheme)
+        check_theme(page, scheme)
     rows = page.locator('.listing:visible .row')
     assert '试写' in rows.first.inner_text()
     rows.first.hover()
@@ -198,6 +222,12 @@ def check(browser, site, width):
         links = page.locator('nav.booklinks a').evaluate_all('(a) => a.map(x=>x.pathname)')
         assert links == [f'/{order[i-1]}/', f'/{order[i+1]}/']
     page.goto(ORIGIN + '/about/')
+    light = browser.new_page(color_scheme='light')
+    light.route('**/*', serve)
+    light.on('pageerror', lambda error: errors.append(str(error)))
+    light.goto(ORIGIN + '/')
+    check_theme(light, 'light')
+    light.close()
     assert not errors, errors
     page.close()
 

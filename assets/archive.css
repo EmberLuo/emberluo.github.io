@@ -27,6 +27,10 @@
 .plot { --line:clamp(25px,5.4vw,64px) }
 [data-theme="dark"] .plot::before { background-color:#202020 }
 [data-theme="dark"] .surface { mix-blend-mode:lighten }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .plot::before { background-color:#202020 }
+  :root:not([data-theme="light"]) .surface { mix-blend-mode:lighten }
+}
 img.surface { filter:invert(1) }
 .motion { position:absolute;left:6px;bottom:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;outline-color:#fff }
 .motion::before,.motion::after { content:'';grid-area:1/1 }

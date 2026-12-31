@@ -1,13 +1,39 @@
 (() => {
+  const KEY = 'ember-theme'
   const theme = document.querySelector('[data-theme-switch]')
   const root = document.documentElement
-  const sync = () => theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
-  sync()
-  theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
-    sync()
-    try { localStorage.setItem('ember-theme', root.dataset.theme) } catch {}
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  const read = () => {
+    try {
+      const value = localStorage.getItem(KEY)
+      return value === 'dark' || value === 'light' ? value : null
+    } catch { return null }
+  }
+  const system = () => media.matches ? 'dark' : 'light'
+  const apply = (value = read() || system()) => {
+    root.dataset.theme = value
+    if (!theme) return
+    const dark = value === 'dark'
+    theme.setAttribute('aria-pressed', String(dark))
+    theme.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式')
+  }
+  apply()
+  theme?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    apply(next)
+    // Returning to the system's current color clears the manual override.
+    try {
+      if (next === system()) localStorage.removeItem(KEY)
+      else localStorage.setItem(KEY, next)
+    } catch {}
   })
+  const onSystem = () => { if (!read()) apply(system()) }
+  if (media.addEventListener) media.addEventListener('change', onSystem)
+  else media.addListener?.(onSystem)
+  addEventListener('storage', e => {
+    if (e.key === KEY || e.key === null) apply()
+  })
+  addEventListener('pageshow', e => { if (e.persisted) apply() })
 
   // Fetch only likely same-site navigations, leaving data-saver visits alone.
   const connection = navigator.connection

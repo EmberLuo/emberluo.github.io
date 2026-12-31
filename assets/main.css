@@ -5,6 +5,7 @@
 /* One neutral scale. The bright and dark palettes run in opposite directions. */
 :root {
   color-scheme:light;
+  background:var(--g8);
   --g0:#000; --g1:#202020; --g2:#404040; --g3:#606060; --g4:#808080;
   --g5:#a0a0a0; --g6:#c0c0c0; --g7:#e0e0e0; --g8:#fff;
   --mono:"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
@@ -18,6 +19,13 @@
   color-scheme:dark;
   --g0:#fff; --g1:#e0e0e0; --g2:#c0c0c0; --g3:#a0a0a0; --g4:#808080;
   --g5:#606060; --g6:#404040; --g7:#202020; --g8:#000;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme:dark;
+    --g0:#fff; --g1:#e0e0e0; --g2:#c0c0c0; --g3:#a0a0a0; --g4:#808080;
+    --g5:#606060; --g6:#404040; --g7:#202020; --g8:#000;
+  }
 }
 * { box-sizing:border-box }
 html:not(.js) [data-theme-switch] { visibility:hidden }
