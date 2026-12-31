@@ -1,13 +1,13 @@
 /* MIT 18.S096 uses the site's existing nine tones. */
 .course { max-width:820px;margin:52px auto 90px }
 .course-head { margin:42px 0 20px }
-.course-head .eyebrow,.ordinal,.trail span { font:14px var(--ui);letter-spacing:.04em }
+.course-head .eyebrow,.ordinal { font:14px var(--ui);letter-spacing:.04em }
 .course-head h1 { font-size:clamp(36px,6vw,58px);letter-spacing:-.035em;line-height:1.35;margin:10px 0 8px }
 .course-head [lang] { color:var(--g3);font-size:18px }
 .booklinks,.chapters { display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline }
 .booklinks { margin-bottom:52px;font-size:15px }
 .course a:hover,.lesson :is(.materials,.trail) a:hover,.book summary:hover { text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em }
-.credits,.trail,.materials { color:var(--g3);font-size:14px }
+.credits,.materials { color:var(--g3);font-size:14px }
 .syllabus { padding:0;margin:0;list-style:none }
 .syllabus li { display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;border-bottom:1px solid var(--g7);padding:26px 0 }
 .syllabus h3 { font-size:20px;font-weight:600;line-height:1.45 }
@@ -19,7 +19,6 @@
 .credits { margin-top:46px }
 .credits p { margin:10px 0 }
 .credits a { text-decoration:underline }
-.trail { display:flex;justify-content:space-between;gap:14px;align-items:center }
 .lesson h1 { font-size:clamp(28px,3.5vw,39px);margin:25px 0 12px;text-wrap:balance }
 .materials { margin-top:24px;padding-left:16px;border-left:3px solid var(--g0) }
 .materials>div { display:grid;grid-template-columns:4em 1fr;gap:12px;margin:7px 0 }
@@ -28,11 +27,6 @@
 .book a { display:inline-block;margin-block:10px }
 .book iframe { display:block;width:100%;height:66vh;border:1px solid var(--g6);background:#fff }
 .lesson .prose { margin-top:24px }
-.prose .answer { border-left:2px solid var(--g6);padding:3px 0 3px 18px;margin:1em 0 1.75em }
-.answer summary { color:var(--g2);font-size:15px }
-.answer[open] summary { color:var(--g0);font-weight:600 }
-.prose .answer p { margin:.7em 0 .2em }
-.prose .answer summary p { display:inline }
 .prose .shape td,.prose .shape th { white-space:nowrap }
 .prose .shape { font-size:15px }
 .lesson .neighbors { margin-top:34px }
@@ -57,7 +51,6 @@
   .demo { font-size:14px }
   .demo select { max-width:77% }
   .demo .values output { font-size:16px }
-  .trail,.trail span { font-size:13px }
 }
 @media print {
   .quiz,.book,.neighbors,.demo,.masthead button { display:none!important }
@@ -93,3 +86,4 @@
   .quiz form { padding:12px }
   .quiz input { display:block;width:100%;margin-bottom:8px }
 }
+.course nav.booklinks { margin-top:34px }

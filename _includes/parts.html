@@ -1,0 +1,4 @@
+{% assign members = site.posts | where: 'series', include.id %}
+{% assign lectures = members | where_exp: 'p', 'p.lecture != nil' | sort: 'lecture' %}
+{% assign extras = members | where_exp: 'p', 'p.lecture == nil' | reverse %}
+{% assign parts = lectures | concat: extras %}

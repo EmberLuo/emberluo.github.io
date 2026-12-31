@@ -134,3 +134,23 @@ HVP:
 Softmax:
   en: Normalized exponential function
   text: 将各项得分取指数后再除以指数和，得到总和为 1 的概率。所有得分同时加上同一个常数，概率不变。
+梯度下降:
+  en: Gradient descent
+  text: 沿损失函数负梯度的方向更新参数，步长由学习率控制。
+  links: [梯度, 反向传播]
+正则化:
+  en: Regularization
+  text: 通过加入约束或惩罚影响模型的选择，例如对权重的平方和施加惩罚。
+  links: [梯度下降, 交叉验证]
+BPE:
+  en: Byte Pair Encoding
+  text: 反复合并高频相邻符号对，按合并优先级把新文本编码为词元序列。
+  links: [词嵌入, 交叉熵]
+注意力机制:
+  en: Attention
+  text: 由查询与键的匹配程度计算权重，再对值向量做加权求和。
+  links: [Softmax, KV 缓存]
+规模定律:
+  en: Scaling laws
+  text: 描述模型损失随参数量、训练数据量或计算预算变化的经验关系。
+  links: [模型评测, 数据混合]

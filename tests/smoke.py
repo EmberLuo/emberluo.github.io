@@ -18,6 +18,8 @@ def build(tmp):
     posts = source / '_posts'
     (source / 'assets/images/测试 图片.svg').write_bytes((source / 'assets/mark.svg').read_bytes())
     samples = {
+        'Stanford CS229/2021-01-02-补充.md': '[[链式法则与反向传播]]',
+        'Stanford CS229/2021-01-01-练习.md': '练习。',
         '随笔/2021-04-01-LLM 与 GPT.md': '## 测试标题\n\n正文。',
         '2021-04-01-孤立文章.md': '一段没有标题、标签或链接的短文。',
         '随笔/2021-04-02-同名.md': '## 片段\n\n[[试写]]',
@@ -96,6 +98,29 @@ def check(browser, site, width):
         page.click('.open-toc')
         page.locator('.toc-sheet li a').first.click()
         assert not page.locator('.toc-sheet').is_visible()
+    page.goto(ORIGIN + '/')
+    order = ['mit-18-s096', 'cs229', 'zero-to-hero', 'cs336']
+    assert page.locator('.route a').evaluate_all('(a) => a.map(x=>x.pathname)') == [f'/{k}/' for k in order]
+    assert page.locator('.series').evaluate_all('(a) => a.map(x=>x.dataset.series)') == order
+    page.fill('.query input', 'cs229')
+    assert rows.count() == 22
+    assert '补充' in rows.last.inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for key, count in [('cs229', 22), ('zero-to-hero', 8), ('cs336', 19)]:
+        page.goto(ORIGIN + f'/{key}/')
+        assert page.locator('.syllabus li').count() == count
+        page.locator('.entry h3 a').first.click()
+        assert page.url == ORIGIN + f'/{key}/01/'
+        assert page.locator('.trail a').get_attribute('href') == f'/{key}/'
+        assert page.locator('.materials a').is_visible()
+        page.click('.answer summary')
+        assert page.locator('.answer p').is_visible()
+        assert page.locator('a[rel=next]').get_attribute('href') == f'/{key}/02/'
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('.prose a[href="/zero-to-hero/08/"]').count() == 1
+    page.goto(ORIGIN + '/zero-to-hero/08/')
+    assert page.locator('#backlinks a[href="/cs336/01/"]').count() == 1
+    page.goto(ORIGIN + '/about/')
     assert not errors, errors
     page.close()
 

@@ -19,6 +19,13 @@ scripts: [archive, surface]
     <button class="motion" type="button" hidden></button>
   </div>
 </section>
+{% assign courses = site.data.courses | sort: 'order' %}
+<nav class="route" id="path" aria-label="学习顺序">
+  {% for c in courses %}
+    {% assign notes = site.posts | where: 'series', c.series %}
+    <a href="{{ c.url | relative_url }}"><small>0{{ forloop.index }}　/　{{ notes.size }} 篇</small><strong>{{ c.short_title }}</strong>{{ c.title }}</a>
+  {% endfor %}
+</nav>
 <section id="articles" class="index" aria-label="文章索引">
   <div id="courses" class="index-line">
     <h2>全部文章 <span data-count aria-live="polite">{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span></h2>
@@ -33,30 +40,22 @@ scripts: [archive, surface]
     </div>
   </div>
 
-  {% comment %}Jekyll lists the newest posts first. Keep simultaneous lectures in reading order.{% endcomment %}
-  {% assign batches = site.posts | group_by_exp: "post", "post.date | date: '%s'" %}
-  {% for batch in batches %}
-    {% assign groups = batch.items | sort: 'path' | group_by: 'series' %}
-    {% for group in groups %}
-      {% assign series = nil %}
-      {% if group.name != '' %}
-        {% assign series = site.pages | where: 'series', group.name | first %}
-      {% endif %}
-      {% if series %}
-        <section class="series">
-          <header>
-            <h3>{% capture name %}{% include category.html post=group.items.first %}{% endcapture %}{{ name | escape }}</h3>
-            <time datetime="{{ group.items.first.date | date_to_xmlschema }}">{{ group.items.first.date | date: '%Y.%m.%d' }}</time>
-            <a href="{{ series.url | relative_url }}">{{ series.index_link | default: '系列目录' | escape }} {% include arrow.html %}</a>
-          </header>
-      {% endif %}
-      {% for item in group.items %}
-        {% include listing.html post=item series=series %}
-      {% endfor %}
-      {% if series %}</section>{% endif %}
-    {% endfor %}
-  {% else %}
-    <p class="blank">暂无文章。</p>
+  {% for c in courses %}
+    {% include parts.html id=c.series %}
+    {% if parts.size > 0 %}
+      <section class="series" data-series="{{ c.series }}">
+        <header>
+          <h3>{{ c.short_title }} · {{ c.title }}</h3>
+          <time datetime="{{ members.first.date | date_to_xmlschema }}">{{ members.first.date | date: '%Y.%m.%d' }}</time>
+          <a href="{{ c.url | relative_url }}">课程目录 {% include arrow.html %}</a>
+        </header>
+        {% for item in parts %}{% include listing.html post=item series=c %}{% endfor %}
+      </section>
+    {% endif %}
+  {% endfor %}
+  {% assign known = courses | map: 'series' %}
+  {% for item in site.posts %}
+    {% unless known contains item.series %}{% include listing.html post=item %}{% endunless %}
   {% endfor %}
   <p class="blank" id="no-results" role="status" hidden>没有找到匹配的文章。</p>
 </section>

@@ -2,9 +2,9 @@
 {% capture category %}{% include category.html post=post %}{% endcapture %}
 <article class="listing" data-category="{{ category | escape }}">
   <a class="row" href="{{ post.url | relative_url }}"
-     data-keywords="{{ post.aliases | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ post.categories | join: ' ' | escape }} {{ post.keywords | escape }} {{ post.date | date: '%Y.%m.%d' }} {{ post.description | escape }} {{ post.topic | escape }}">
+     data-keywords="{{ include.series.short_title | escape }} {{ include.series.title | escape }} {{ post.aliases | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ post.categories | join: ' ' | escape }} {{ post.keywords | escape }} {{ post.date | date: '%Y.%m.%d' }} {{ post.description | escape }} {{ post.topic | escape }}">
     {% if post.lecture and include.series %}
-      <span class="lecture-id"><b>{{ post.number }}</b><small lang="en">LEC</small></span>
+      <span class="lecture-id"><b>{{ post.number | default: post.lecture }}</b><small lang="en">LEC</small></span>
     {% else %}
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
     {% endif %}

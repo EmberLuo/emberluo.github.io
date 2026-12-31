@@ -17,7 +17,7 @@
       slug: {{ item.slug | jsonify }},
       file: {{ item.path | remove_first: '_posts/' | jsonify }},
       aliases: {{ item.aliases | jsonify }},
-      label: {% if item.lecture %}{{ item.number | prepend: '第 ' | append: ' 讲' | jsonify }}{% else %}"{{ item.date | date: '%Y.%m.%d' }}"{% endif %},
+      label: {% if item.lecture %}{% assign course = site.data.courses | where: 'series', item.series | first %}{% assign num = item.number | default: item.lecture %}{{ course.short_title | default: item.series | append: ' · ' | append: num | jsonify }}{% else %}"{{ item.date | date: '%Y.%m.%d' }}"{% endif %},
       tags: {{ item.tags | jsonify }},
       outline: {{ outline | jsonify }}
     },

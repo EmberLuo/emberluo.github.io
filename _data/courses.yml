@@ -1,0 +1,36 @@
+- order: 1
+  series: mit-18-s096
+  short_title: MIT 18.S096
+  title: 矩阵微积分
+  term: IAP 2023
+  en_title: Matrix Calculus for Machine Learning and Beyond
+  role: 从微分到反向传播
+  url: /mit-18-s096/
+  source: https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/
+- order: 2
+  series: cs229
+  short_title: Stanford CS229
+  title: 机器学习
+  term: Autumn 2018
+  en_title: Machine Learning · Andrew Ng
+  role: 从线性回归的梯度开始，学习如何训练模型、评估误差，再进入概率模型和强化学习。
+  url: /cs229/
+  source: https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
+- order: 3
+  series: zero-to-hero
+  short_title: Zero to Hero
+  title: 手写神经网络
+  term: Andrej Karpathy
+  en_title: 'Neural Networks: Zero to Hero'
+  role: 先写一个标量自动微分引擎，再用字符模型逐步实现 GPT 和分词器。
+  url: /zero-to-hero/
+  source: https://karpathy.ai/zero-to-hero.html
+- order: 4
+  series: cs336
+  short_title: Stanford CS336
+  title: 从零训练语言模型
+  term: Spring 2025
+  en_title: Language Modeling from Scratch
+  role: 从分词器和 Transformer 进入 GPU 内核、分布式训练、数据处理与对齐。最后两篇是客座课延伸练习。
+  url: /cs336/
+  source: https://stanford-cs336.github.io/spring2025/

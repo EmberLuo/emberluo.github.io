@@ -166,3 +166,13 @@ img.surface { filter:invert(1) }
   .listing::after { content:'';position:absolute;inset:auto 0 0;height:1px;pointer-events:none;background:var(--g2);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--decel) }
   .listing:is(:hover,:focus-within)::after { transform:scaleX(1) }
 }
+.route { display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;margin:0 0 48px;scroll-margin-top:100px }
+.route a { display:grid;gap:4px;border-top:2px solid var(--g5);padding:12px 0;font-size:14px;color:var(--g3);transition:border-color .2s }
+.route strong { color:var(--g0);font:600 17px var(--ui) }
+.route small { font:12px var(--ui) }
+.route a:hover,.route a:focus-visible { border-color:var(--g0);color:var(--g0) }
+@media(max-width:650px) {
+  .route { grid-template-columns:1fr;gap:0;margin-bottom:30px }
+  .route a { grid-template-columns:1fr auto;align-items:center;border-width:1px }
+  .route small { grid-column:2;grid-row:1/3 }
+}

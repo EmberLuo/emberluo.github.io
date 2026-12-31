@@ -20,6 +20,22 @@ defaults:
       layout: note
       # Preserve filename case via the slug fallback in templates.
       title: ""
+  # Course folders
+  - scope:
+      path: _posts/Stanford CS229
+      type: posts
+    values:
+      series: cs229
+  - scope:
+      path: _posts/Karpathy Zero to Hero
+      type: posts
+    values:
+      series: zero-to-hero
+  - scope:
+      path: _posts/Stanford CS336
+      type: posts
+    values:
+      series: cs336
 exclude:
   - README.md
   - Gemfile

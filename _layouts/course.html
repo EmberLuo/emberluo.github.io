@@ -1,0 +1,38 @@
+---
+layout: default
+styles: [mit]
+---
+{% assign courses = site.data.courses | sort: 'order' %}
+{% include parts.html id=page.series %}
+{% for c in courses %}
+  {% if c.series == page.series %}
+    {% assign course = c %}
+    {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign prev = courses[i] %}{% endunless %}
+    {% assign next = courses[forloop.index] %}
+  {% endif %}
+{% endfor %}
+<div class="course">
+  <a class="back" href="{{ '/' | relative_url }}#path">← 学习顺序</a>
+  <header class="course-head">
+    <p class="eyebrow plate">{{ course.short_title }} / {{ course.term }}</p>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.role }}</p>
+  </header>
+  <div class="booklinks"><a href="{{ course.source }}">{{ course.en_title }} {% include arrow.html %}</a></div>
+  <div class="index-line"><h2>课程笔记 <span>{{ parts.size }} 篇</span></h2></div>
+  <ol class="syllabus">
+    {% for item in parts %}
+    <li>
+      <div class="ordinal">{{ item.number | default: item.lecture }}</div>
+      <div class="entry">
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title | default: item.slug | escape }} →</a></h3>
+        <p>{{ item.description | escape }}</p>
+      </div>
+    </li>
+    {% else %}<li>暂无笔记。</li>{% endfor %}
+  </ol>
+  <nav class="booklinks" aria-label="相邻课程">
+    {% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.short_title }}</a>{% endif %}
+    {% if next %}<a href="{{ next.url | relative_url }}">{{ next.short_title }} →</a>{% endif %}
+  </nav>
+</div>

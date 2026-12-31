@@ -97,3 +97,13 @@ html:has(.toc-sheet[open]) { overflow:hidden }
   .close-toc { transition:transform .2s var(--snap),border-color .2s var(--decel) }
   .close-toc:is(:hover,:focus-visible) { transform:rotate(90deg) }
 }
+.trail { display:flex;justify-content:space-between;gap:14px;align-items:center }
+.prose .answer { border-left:2px solid var(--g6);padding:3px 0 3px 18px;margin:1em 0 1.75em }
+.answer summary { color:var(--g2);font-size:15px }
+.answer[open] summary { color:var(--g0);font-weight:600 }
+.prose .answer p { margin:.7em 0 .2em }
+.prose .answer summary p { display:inline }
+.trail,.reading .materials:where(div) { color:var(--g3);font:14px var(--ui) }
+.reading .materials:where(div) { margin:20px 0 }
+.trail a:hover,.materials a:hover { text-decoration:underline }
+@media(max-width:650px) { .trail { font-size:13px;flex-wrap:wrap } }
